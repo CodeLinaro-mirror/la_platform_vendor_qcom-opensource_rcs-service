@@ -31,7 +31,7 @@ public class MediaConstants {
     public static final String IMAGE_SUFFIX = "JPG,JPEG,PNG,GIF,BMP";
 
     /** The suffixs of audio. */
-    public static final String AUDIO_SUFFIX = "MP3,M4A,AAC,AMR";
+    public static final String AUDIO_SUFFIX = "MP3,M4A,AAC,AMR,3GP";
 
     /** The suffixs of video. */
     public static final String VIDEO_SUFFIX = "3GP,MP4";
