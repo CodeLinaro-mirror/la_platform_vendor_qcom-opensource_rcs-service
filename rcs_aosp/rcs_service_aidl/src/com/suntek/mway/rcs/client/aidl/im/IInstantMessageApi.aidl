@@ -197,4 +197,6 @@ interface IInstantMessageApi {
     void removeMsgWithNotificationByThread(long threadId);
 
     void backupMessageList(in List<SimpleMsg> simpleMsgList);
+
+    ChatMessage getMessageByTransferId(String transferId);
 }
