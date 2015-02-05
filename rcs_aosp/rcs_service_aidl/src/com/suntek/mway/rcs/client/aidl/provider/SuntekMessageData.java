@@ -60,7 +60,7 @@ public class SuntekMessageData {
 
     /** Table name of group */
     public static final String TABLE_CHAT_GROUP= "chatGroup";
-
+    
     public static final String TABLE_DIVICE_API_CHAT_GROUP = "group_chat_device_api";
     public static final String TABLE_DIVICE_API_CHAT_GROUP_USER = "group_chat_user_device_api";
     public static final String TABLE_DIVICE_API_MESSAGE = "message_device_api";
@@ -77,10 +77,10 @@ public class SuntekMessageData {
     
     /** The Constant GROUP_CHAT_USER_DIVICE_API_CONTENT_URI. */
     public static final Uri GROUP_CHAT_USER_DIVICE_API_CONTENT_URI = Uri.parse("content://" + MESSAGE_AUTHORITY + "/" + TABLE_DIVICE_API_CHAT_GROUP_USER);
-
+    
     /** The Constant MESSAGE_DIVICE_API_CONTENT_URI. */
     public static final Uri MESSAGE_DIVICE_API_CONTENT_URI = Uri.parse("content://" + MESSAGE_AUTHORITY + "/" + TABLE_DIVICE_API_MESSAGE);
-
+    
     /** The Constant FAVOR_MESSAGE_DIVICE_API_CONTENT_URI. */
     public static final Uri FAVOR_MESSAGE_DIVICE_API_CONTENT_URI = Uri.parse("content://" + MESSAGE_AUTHORITY + "/" + TABLE_DIVICE_API_FAVOR_MESSAGE);
 
