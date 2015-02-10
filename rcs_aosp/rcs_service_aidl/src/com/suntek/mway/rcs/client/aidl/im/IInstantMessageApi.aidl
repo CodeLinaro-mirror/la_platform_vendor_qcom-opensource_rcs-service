@@ -198,5 +198,5 @@ interface IInstantMessageApi {
 
     void backupMessageList(in List<SimpleMsg> simpleMsgList);
 
-    ChatMessage getMessageByTransferId(String transferId);
+	ChatMessage getMessageByTransferId(String transferId);
 }
