@@ -87,4 +87,11 @@ public class PublicAccountConstant {
 
     /** The Constant MENU_TYPE_APPLICATION. */
     public static final int MENU_TYPE_APPLICATION = 3;
+    
+    /** The Constant MESSAGE_FORWARD_ABLE. */
+    public static final int MESSAGE_FORWARD_ABLE = 0;
+    
+    /** The Constant MESSAGE_FORWARD_UNABLE. */
+    public static final int MESSAGE_FORWARD_UNABLE = 1;
+    
 }
