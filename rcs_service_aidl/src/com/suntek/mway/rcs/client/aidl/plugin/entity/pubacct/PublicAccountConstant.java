@@ -27,6 +27,9 @@ package com.suntek.mway.rcs.client.aidl.plugin.entity.pubacct;
  * The Class PublicAccountConstant.
  */
 public class PublicAccountConstant {
+    
+    /** account pre number. */
+    public static final int ACCOUNT_PRE_NUMBER = 8;
 
     /** order type: 0 is desc order by the follow time. */
     public static final int ACCOUNTLIST_ORDER_TYPE_FOLLOWTIME_DESC = 0;
@@ -84,4 +87,11 @@ public class PublicAccountConstant {
 
     /** The Constant MENU_TYPE_APPLICATION. */
     public static final int MENU_TYPE_APPLICATION = 3;
+    
+    /** The Constant MESSAGE_FORWARD_ABLE. */
+    public static final int MESSAGE_FORWARD_ABLE = 0;
+    
+    /** The Constant MESSAGE_FORWARD_UNABLE. */
+    public static final int MESSAGE_FORWARD_UNABLE = 1;
+    
 }
