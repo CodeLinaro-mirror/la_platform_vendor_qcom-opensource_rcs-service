@@ -22,9 +22,21 @@
  */
 package com.suntek.mway.rcs.client.api.support;
 
+import com.suntek.mway.rcs.client.aidl.constant.BroadcastConstants;
+import com.suntek.mway.rcs.client.aidl.setting.RcsUserProfileInfo;
+import com.suntek.mway.rcs.client.api.RCSServiceListener;
+import com.suntek.mway.rcs.client.api.autoconfig.RcsAccountApi;
+import com.suntek.mway.rcs.client.api.util.ServiceDisconnectedException;
+
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.os.RemoteException;
+import android.os.SystemProperties;
+import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -83,6 +95,15 @@ public class RcsSupportApi {
      */
     public static final int PLUGIN_PLUGIN_CENTER = 6;
 
+    private static final String TAG = "RCS_UI";
+    private static final int DMS_VERSION_UNKNOWN = -999;
+
+    private static final int RCS_DISABLED = 0;
+    private static final int RCS_ENABLED = 1;
+
+    private static final String PROPERTY_NAME_RCS_ENABLED = "persist.sys.rcs.enabled";
+    private static final String PROPERTY_NAME_DM_VERSION = "persist.sys.rcs.dm.version";
+
     /**
      * Check that the RcsService module is been installed.
      *
@@ -121,6 +142,11 @@ public class RcsSupportApi {
         return false;
     }
 
+    private RcsAccountApi mAccountApi;
+    private Context mContext;
+
+    private boolean mIsRcsServiceInstalled;
+
     /**
      * Dynamically detect the supported plug-in.
      *
@@ -142,5 +168,93 @@ public class RcsSupportApi {
         }
 
         return supportedPluginIds;
+    }
+
+    public void init(Context context) {
+        mContext = context;
+        mIsRcsServiceInstalled = isRcsServiceInstalled(context);
+
+        mAccountApi = new RcsAccountApi();
+        if (mIsRcsServiceInstalled) {
+            init();
+        }
+    }
+
+    private void init() {
+        new Thread() {
+            @Override
+            public void run() {
+                long t0, t1;
+                t0 = System.currentTimeMillis();
+                initRcsAccountApi();
+                t1 = System.currentTimeMillis();
+                Log.d(TAG, "initRcsAccountApi cost " + (t1 - t0) + " ms");
+            }
+        }.start();
+    }
+
+    private void initRcsAccountApi() {
+        mAccountApi.init(mContext, new RCSServiceListener() {
+            @Override
+            public void onServiceDisconnected() throws RemoteException {
+                Log.d(TAG, "RcsAccountApi disconnected");
+            }
+
+            @Override
+            public void onServiceConnected() throws RemoteException {
+                Log.d(TAG, "RcsAccountApi connected");
+            }
+        });
+    }
+
+    /**
+     * Return whether the RCS is support. In general, use this method to define whether the RCS
+     * related UI entrance should display. The result might not accurate when it is still
+     * initializing. This is a compromise for performance.
+     * @param context
+     * @return Whether RCS is supported.
+     */
+    public boolean isRcsSupported() {
+        return isRcsEnabled() && mIsRcsServiceInstalled && isSimAvailableForRcs();
+    }
+
+    /**
+     * Return whether the RCS is online. The result might not accurate when it is still
+     * initializing. This is a compromise for performance.
+     * @param context
+     * @return Whether RCS is supported.
+     */
+    public boolean isOnline() {
+        try {
+            return mAccountApi.isOnline();
+        } catch (ServiceDisconnectedException e) {
+            Log.w(TAG, "Failed invoking isOnline(). " + e.getMessage());
+            return false;
+        }
+    }
+
+    private boolean isSimAvailableForRcs() {
+        int dmVersion = getDmVersion();
+        Log.d(TAG, "DM version is " + dmVersion);
+
+        // If the version is larger than 0, the SIM is available for RCS.
+        return dmVersion > 0;
+    }
+
+    private int getDmVersion() {
+        try {
+            String dmVersion = SystemProperties.get(PROPERTY_NAME_DM_VERSION, null);
+            return Integer.valueOf(dmVersion);
+        } catch (Exception e) {
+            Log.w(TAG, "Failed getting DM version. " + e.getMessage());
+            return DMS_VERSION_UNKNOWN;
+        }
+    }
+
+    private boolean isRcsEnabled() {
+        int rcsEnabled = SystemProperties.getInt(PROPERTY_NAME_RCS_ENABLED, RCS_ENABLED);
+        boolean isRcsEnabled = RCS_ENABLED == rcsEnabled;
+        Log.d(TAG, "isRcsEnabled(): " + isRcsEnabled + ", rcsEnabled: " + rcsEnabled);
+        return isRcsEnabled;
     }
 }

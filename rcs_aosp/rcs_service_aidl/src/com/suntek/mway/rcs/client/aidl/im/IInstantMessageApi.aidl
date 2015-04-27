@@ -68,15 +68,23 @@ interface IInstantMessageApi {
             String groupId);
     void sendGroupImageFile(long thread_id, String conversationId,long sms_id,String filepath,
             String groupId, int quality);
+    long sendGroupImageFileSync(long thread_id, String conversationId,long sms_id,String filepath,
+            String groupId, int quality);
     void sendGroupAudioFile(long thread_id, String conversationId,long sms_id,String filepath,
             int recordTime ,String groupId);
+    long sendGroupAudioFileSync(long thread_id, String conversationId,long sms_id,String filepath,
+            int recordTime ,String groupId);
     void sendGroupVideoFile(long thread_id, String conversationId,long sms_id,String filepath,
+            int  length ,String groupId);
+    long sendGroupVideoFileSync(long thread_id, String conversationId,long sms_id,String filepath,
             int  length ,String groupId);
     void sendGroupLocation(long thread_id,String conversationId,long sms_id, double lat,
             double lng,String text,String groupId);
     void sendGroupVCard(long thread_id,String conversationId,long sms_id,
             in RCSContact rcsContact,String groupId);
     void sendGroupVCardByPath(long thread_id,String conversationId,long sms_id,
+            String vcardFilePath,String groupId);
+    long sendGroupVCardByPathSync(long thread_id,String conversationId,long sms_id,
             String vcardFilePath,String groupId);
             
     void acceptFile(in ChatMessage chatMessage);
@@ -94,8 +102,10 @@ interface IInstantMessageApi {
     ChatMessage getMessageByMessageId(String messageId);
     
     void removeMessageByThreadId(long threadId);
+    void removeButRemainLockMessageByThreadId(long threadId);
     void removeOneMessage(String id);
     void removeAllMessage();
+    void removeAllButRemainLockMessage();
     
     void topMessage(long threadId);
     void cancelTopMessage(long threadId);
@@ -136,6 +146,9 @@ interface IInstantMessageApi {
     int recoveBlackMsgByMessageId(String messageId);
     int recoveBlackMsgByThreadId(long threadId);
     int recoveBlackMsgAll();
+    
+    int lockMessageById(String id);
+    int unlockMessageById(String id);
     
     void retransmitMessageById(String id);
     void sendDisplayNotification(String conversationId, String number, String messageId);
@@ -195,6 +208,7 @@ interface IInstantMessageApi {
     long getVideoFtMaxSize();
 
     void removeMsgWithNotificationByThread(long threadId);
+    void removeButRemainLockMsgWithNotificationByThread(long threadId);
 
     void backupMessageList(in List<SimpleMsg> simpleMsgList);
 

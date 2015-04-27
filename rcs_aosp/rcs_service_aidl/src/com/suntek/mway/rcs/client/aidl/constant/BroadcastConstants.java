@@ -53,6 +53,9 @@ public class BroadcastConstants {
 
     /** Notify UI that group operation failed. */
     public static final String UI_GROUP_ERROR = "com.suntek.mway.rcs.ACTION_UI_GROUP_ERROR";
+    
+    /** The Constant UI_GROUP_NOT_FOUND. */
+    public static final String UI_GROUP_NOT_FOUND = "com.suntek.mway.rcs.ACTION_UI_GROUP_NOTFOUND";
 
     /** Notify UI that group state is invalid contains parameter groupId, state. */
     public static final String UI_GROUP_STATE_ERROR = "com.suntek.mway.rcs.ACTION_UI_GROUP_STATE_ERROR";
@@ -276,7 +279,7 @@ public class BroadcastConstants {
     /** Create group not complete. */
     public static final String BC_VAR_SEND_ERROR_GROUP_NOT_COMPLETED = "group_not_completed";
     
-    /** Wait other to join */
+    /**  Wait other to join. */
     public static final String BC_VAR_SEND_ERROR_GROUP_NOT_MEMBER = "group_wait_member_join";
     
     /** Group has deleted. */
@@ -652,6 +655,9 @@ public class BroadcastConstants {
     /** The Constant ACTION_INPUT_SMS_VERIFY_CODE. */
     public static final String ACTION_INPUT_SMS_VERIFY_CODE = "com.suntek.mway.rcs.ACTION_INPUT_SMS_VERIFY_CODE";
     
+    /** The Constant ACTION_RCS_ENABLE_CHANGED. */
+    public static final String ACTION_RCS_ENABLE_CHANGED = "com.suntek.mway.rcs.ACTION_RCS_ENABLE_CHANGED";
+    
     /** ************************************** PLUGIN ******************************************************. */
     /** The broadcast for plug-in service unavailable */
     public static final String PLUGIN_SERVICE_UNAVAILABLE = "com.suntek.mway.rcs.action.PLUGIN_SERVICE_UNAVAILABLE";
@@ -699,4 +705,28 @@ public class BroadcastConstants {
     /** The Constant BC_V_PLUGIN_MODULE_richScreen. */
     public static final String BC_V_PLUGIN_MODULE_RICHSCREEN = "richScreen";
     
+
+    /**  DM version changed. */
+    public static final String UI_DM_VERSION_REFRESH = "com.suntek.mway.rcs.ACTION_UI_RCS_DM_VERSION_REFRESH";
+    
+    /** The parameter of UI_DM_VERSION_CHANGED broadcast. */
+    public static final String BC_VERSION = "version";
+    
+    /** The Constant BC_ERROR_TYPE. */
+    public static final String BC_ERROR_TYPE = "errorType"; 
+    
+    /** The Constant BC_ERROR_CODE. */
+    public static final String BC_ERROR_CODE = "errorCode";
+    
+    /** The Constant BC_ERROR_PHRASE. */
+    public static final String BC_ERROR_PHRASE = "errorPhrase";
+    
+    /** The Constant BC_ERROR_TYPE_TIMEOUT. */
+    public static final int BC_ERROR_TYPE_TIMEOUT = -1;
+    
+    /** The Constant BC_ERROR_TYPE_UNKNOW. */
+    public static final int BC_ERROR_TYPE_UNKNOW = -2;
+    
+    /** The Constant BC_ERROR_TYPE_INTERNAL. */
+    public static final int BC_ERROR_TYPE_INTERNAL = -3;
 }
