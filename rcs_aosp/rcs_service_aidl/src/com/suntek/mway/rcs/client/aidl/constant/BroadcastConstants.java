@@ -53,6 +53,9 @@ public class BroadcastConstants {
 
     /** Notify UI that group operation failed. */
     public static final String UI_GROUP_ERROR = "com.suntek.mway.rcs.ACTION_UI_GROUP_ERROR";
+    
+    /** The Constant UI_GROUP_NOT_FOUND. */
+    public static final String UI_GROUP_NOT_FOUND = "com.suntek.mway.rcs.ACTION_UI_GROUP_NOTFOUND";
 
     /** Notify UI that group state is invalid contains parameter groupId, state. */
     public static final String UI_GROUP_STATE_ERROR = "com.suntek.mway.rcs.ACTION_UI_GROUP_STATE_ERROR";
@@ -65,6 +68,9 @@ public class BroadcastConstants {
 
     /**  Notify Native UI that message has been transfered to SMS. */
     public static final String UI_MESSAGE_TRANSFER_SMS = "com.suntek.mway.rcs.ACTION_UI_MESSAGE_TRANSFER_SMS";
+
+    /**  Notify Native UI that download paid emoction result. */
+    public static final String UI_MESSAGE_PAID_EMO_DOWNLOAD_RESULT = "com.suntek.mway.rcs.ACTION_UI_MESSAGE_PAID_EMO_DOWNLOAD_RESULTS";
 
     /** UI_MESSAGE_ADD_DATABASE broadcast passed parameter name chatMessage long. */
     public static final String BC_VAR_CHAT_MESSAGE = "chatMessage";
@@ -131,6 +137,9 @@ public class BroadcastConstants {
 
     /** Group has disband. */
     public static final String ACTION_TYPE_DELETED = "deleted";
+    
+    /** Group has gone. */
+    public static final String ACTION_TYPE_GONE = "gone";
 
     /** Update the subject of group. */
     public static final String ACTION_TYPE_UPDATE_SUBJECT = "updateSubject";
@@ -185,6 +194,9 @@ public class BroadcastConstants {
 
     /** UPDATE_DOWN_PROGRESS broadcast passed parameter name total long. */
     public static final String BC_VAR_TRANSFER_PRG_TOTAL = "total";
+    
+    /** Warning file is too large broadcast. */
+    public static final String UI_ALERT_FILE_NOT_EXISTS = "com.suntek.mway.rcs.ACTION_UI_MESSAGE_ALERT_FILE_NOT_EXISTS";
 
     /** Warning file is too large broadcast. */
     public static final String UI_ALERT_FILE_TOO_LARGE = "com.suntek.mway.rcs.ACTION_UI_MESSAGE_ALERT_FILE_TOO_LARGE";
@@ -248,6 +260,9 @@ public class BroadcastConstants {
     /** Group chat element change. */
     public static final String UI_GROUP_CHAT_SUBJECT_CHANGE = "ui_groupchat_subject_change";
 
+    /**  Description of code. */
+    public static final String BC_VAR_RESULT = "result";
+
     /** ************************************** send message error begin ******************************************************. */
 
     /**
@@ -263,7 +278,10 @@ public class BroadcastConstants {
 
     /** Create group not complete. */
     public static final String BC_VAR_SEND_ERROR_GROUP_NOT_COMPLETED = "group_not_completed";
-
+    
+    /**  Wait other to join. */
+    public static final String BC_VAR_SEND_ERROR_GROUP_NOT_MEMBER = "group_wait_member_join";
+    
     /** Group has deleted. */
     public static final String BC_VAR_SEND_ERROR_GROUP_HAS_DELETED = "group_has_deleted";
 
@@ -510,8 +528,11 @@ public class BroadcastConstants {
 
     /** Mcloud broadcast passed parameter name remoteNodeList list<FileNode>. */
     public static final String BC_VAR_MC_REMOTE_NODE_LIST = "remoteNodeList";
+
+    /** Mcloud broadcast passed parameter name chatMessage id String. */
+    public static final String BC_VAR_MC_CHATMESSAGE_ID = "chatMessageId";
     
-    /** . */
+    /** Mcloud broadcast passed parameter name exclude suffix id String. */
     public static final String BC_VAR_MC_EXCLUDE_SUFFIX = "excludeSuffix";
 
     /** The mcloud event type STARTED. */
@@ -634,6 +655,9 @@ public class BroadcastConstants {
     /** The Constant ACTION_INPUT_SMS_VERIFY_CODE. */
     public static final String ACTION_INPUT_SMS_VERIFY_CODE = "com.suntek.mway.rcs.ACTION_INPUT_SMS_VERIFY_CODE";
     
+    /** The Constant ACTION_RCS_ENABLE_CHANGED. */
+    public static final String ACTION_RCS_ENABLE_CHANGED = "com.suntek.mway.rcs.ACTION_RCS_ENABLE_CHANGED";
+    
     /** ************************************** PLUGIN ******************************************************. */
     /** The broadcast for plug-in service unavailable */
     public static final String PLUGIN_SERVICE_UNAVAILABLE = "com.suntek.mway.rcs.action.PLUGIN_SERVICE_UNAVAILABLE";
@@ -681,4 +705,28 @@ public class BroadcastConstants {
     /** The Constant BC_V_PLUGIN_MODULE_richScreen. */
     public static final String BC_V_PLUGIN_MODULE_RICHSCREEN = "richScreen";
     
+
+    /**  DM version changed. */
+    public static final String UI_DM_VERSION_REFRESH = "com.suntek.mway.rcs.ACTION_UI_RCS_DM_VERSION_REFRESH";
+    
+    /** The parameter of UI_DM_VERSION_CHANGED broadcast. */
+    public static final String BC_VERSION = "version";
+    
+    /** The Constant BC_ERROR_TYPE. */
+    public static final String BC_ERROR_TYPE = "errorType"; 
+    
+    /** The Constant BC_ERROR_CODE. */
+    public static final String BC_ERROR_CODE = "errorCode";
+    
+    /** The Constant BC_ERROR_PHRASE. */
+    public static final String BC_ERROR_PHRASE = "errorPhrase";
+    
+    /** The Constant BC_ERROR_TYPE_TIMEOUT. */
+    public static final int BC_ERROR_TYPE_TIMEOUT = -1;
+    
+    /** The Constant BC_ERROR_TYPE_UNKNOW. */
+    public static final int BC_ERROR_TYPE_UNKNOW = -2;
+    
+    /** The Constant BC_ERROR_TYPE_INTERNAL. */
+    public static final int BC_ERROR_TYPE_INTERNAL = -3;
 }

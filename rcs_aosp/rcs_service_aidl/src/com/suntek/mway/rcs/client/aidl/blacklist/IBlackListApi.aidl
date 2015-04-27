@@ -25,8 +25,10 @@ package com.suntek.mway.rcs.client.aidl.blacklist;
 interface IBlackListApi
 {
     boolean add(String number);
+    boolean addEx(String number, String name);
     boolean remove(String number);
     void clear();
     boolean checkIsBlack(String number);
     List<String> getList();
+    void setProviderUri(String authorities, boolean bFirewall);
 }

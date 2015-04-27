@@ -27,6 +27,7 @@ import java.util.Locale;
 import android.content.ComponentName;
 import android.content.ServiceConnection;
 import android.os.IBinder;
+import android.util.Log;
 
 import com.suntek.mway.rcs.client.api.ClientApi;
 import com.suntek.mway.rcs.client.aidl.capability.ICapabilityApi;
@@ -74,6 +75,9 @@ public class CapabilityApi extends ClientApi {
 
     public void findCapabilityByNumber(String number,CapabiltyListener listener) throws ServiceDisconnectedException {
         VerificationUtil.ApiIsNull(myApi);
+        
+        Log.d("_rcs_", String.format( Locale.getDefault(),"enter method findCapabilityByNumber. [number]=%s", number));
+        
         LogHelper.i(String.format( Locale.getDefault(),"enter method findCapabilityByNumber. [number]=%s", number));
         if (!VerificationUtil.isNumber(number)) {
             LogHelper.i("number field value error");

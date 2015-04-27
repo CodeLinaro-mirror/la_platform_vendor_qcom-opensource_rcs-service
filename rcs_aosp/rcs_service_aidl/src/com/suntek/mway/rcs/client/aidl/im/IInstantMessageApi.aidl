@@ -68,15 +68,23 @@ interface IInstantMessageApi {
             String groupId);
     void sendGroupImageFile(long thread_id, String conversationId,long sms_id,String filepath,
             String groupId, int quality);
+    long sendGroupImageFileSync(long thread_id, String conversationId,long sms_id,String filepath,
+            String groupId, int quality);
     void sendGroupAudioFile(long thread_id, String conversationId,long sms_id,String filepath,
             int recordTime ,String groupId);
+    long sendGroupAudioFileSync(long thread_id, String conversationId,long sms_id,String filepath,
+            int recordTime ,String groupId);
     void sendGroupVideoFile(long thread_id, String conversationId,long sms_id,String filepath,
+            int  length ,String groupId);
+    long sendGroupVideoFileSync(long thread_id, String conversationId,long sms_id,String filepath,
             int  length ,String groupId);
     void sendGroupLocation(long thread_id,String conversationId,long sms_id, double lat,
             double lng,String text,String groupId);
     void sendGroupVCard(long thread_id,String conversationId,long sms_id,
             in RCSContact rcsContact,String groupId);
     void sendGroupVCardByPath(long thread_id,String conversationId,long sms_id,
+            String vcardFilePath,String groupId);
+    long sendGroupVCardByPathSync(long thread_id,String conversationId,long sms_id,
             String vcardFilePath,String groupId);
             
     void acceptFile(in ChatMessage chatMessage);
@@ -94,8 +102,10 @@ interface IInstantMessageApi {
     ChatMessage getMessageByMessageId(String messageId);
     
     void removeMessageByThreadId(long threadId);
+    void removeButRemainLockMessageByThreadId(long threadId);
     void removeOneMessage(String id);
     void removeAllMessage();
+    void removeAllButRemainLockMessage();
     
     void topMessage(long threadId);
     void cancelTopMessage(long threadId);
@@ -136,6 +146,9 @@ interface IInstantMessageApi {
     int recoveBlackMsgByMessageId(String messageId);
     int recoveBlackMsgByThreadId(long threadId);
     int recoveBlackMsgAll();
+    
+    int lockMessageById(String id);
+    int unlockMessageById(String id);
     
     void retransmitMessageById(String id);
     void sendDisplayNotification(String conversationId, String number, String messageId);
@@ -195,6 +208,54 @@ interface IInstantMessageApi {
     long getVideoFtMaxSize();
 
     void removeMsgWithNotificationByThread(long threadId);
+    void removeButRemainLockMsgWithNotificationByThread(long threadId);
 
     void backupMessageList(in List<SimpleMsg> simpleMsgList);
+
+	ChatMessage getMessageByTransferId(String transferId);
+	
+	void cancelBackup();
+	
+	long sendTextMessageSync(long thread_id,String number, String text,
+            int burnFlag, int barCycle);
+	
+	long sendImageFileSync(long thread_id,long sms_id,String number, String filePath,
+            int burnFlag, int barCycle,int quality);
+    
+    long sendAudioFileSync(long thread_id,long sms_id,String number, String filePath,
+            int recordTime,int burnFlag, int barCycle) ;
+    long sendVideoFileSync(long thread_id,long sms_id,String number, String filePath,
+            int length,int burnFlag, int barCycle);
+            
+    long sendOne2ManyTextMessageSync(long thread_id,in List<String> numbers, String text,
+            int burnFlag, int barCycle);  
+          
+    long sendOne2ManyImageFileSync(long thread_id,long sms_id, in List<String> numbers, String filePath,
+            int burnFlag, int barCycle,int quality);
+    
+    long sendOne2ManyAudioFileSync(long thread_id,long sms_id,in List<String> numbers, String filePath,
+            int recordTime,int burnFlag, int barCycle);
+    long sendOne2ManyVideoFileSync(long thread_id,long sms_id,in List<String> numbers, String filePath,
+            int length,int burnFlag, int barCycle);
+            
+    long sendGroupMessageSync(long thread_id, String conversationId,long sms_id,String msg,
+            String groupId);
+          
+    long sendOne2ManyVCardByPathSync(long thread_id, long sms_id, 
+            in List<String> numbers, String vcardFilePath);
+    long sendVCardByPathSync(long thread_id,long sms_id,String number, String vcardFilePath);
+    
+    
+    void forwardImageFile(long thread_id,long sms_id,String number, String id,
+            int burnFlag, int barCycle);
+    void forwardVideoFile(long thread_id,long sms_id,String number, String id,
+            int length,int burnFlag, int barCycle);
+    void forwardOne2ManyImageFile(long thread_id,long sms_id, in List<String> numbers, String id,
+            int burnFlag, int barCycle);
+    void forwardOne2ManyVideoFile(long thread_id,long sms_id,in List<String> numbers, String id,
+            int length,int burnFlag, int barCycle);
+    void forwardGroupImageFile(long thread_id, String conversationId,long sms_id,String id,
+            String groupId);
+    void forwardGroupVideoFile(long thread_id, String conversationId,long sms_id,String id,
+            int  length ,String groupId);
 }
