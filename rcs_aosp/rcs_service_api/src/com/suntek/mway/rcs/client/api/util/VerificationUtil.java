@@ -24,6 +24,7 @@ package com.suntek.mway.rcs.client.api.util;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import android.content.Context;
@@ -70,8 +71,9 @@ public class VerificationUtil {
     public static List<String> formatNumbers(List<String> numbers) {
         List<String> re = new ArrayList<String>();
         for (String number : numbers) {
-            re.add(formatNumber(number));
+            re.add(VerificationUtil.formatWithout86(VerificationUtil.getNumberFromUri(number)).replaceAll(" ", "").replaceAll("-", ""));
         }
+        Collections.sort(re);
         return re;
     }
 
