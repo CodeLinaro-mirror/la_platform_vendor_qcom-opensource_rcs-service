@@ -684,20 +684,7 @@ public class MessageApi extends ClientApi {
             return false;
         }
     }
-    
-    public boolean removeButRemainLockMessageByThreadId(long threadId) throws ServiceDisconnectedException {
-        VerificationUtil.ApiIsNull(myApi);
-        LogHelper.i(String.format(Locale.getDefault(),
-                "enter method removeButRemainLockMessageByThreadId. [threadId]=%d", threadId));
-        try {
-            myApi.removeButRemainLockMessageByThreadId(threadId);
-            return true;
-        } catch (Exception ex) {
-            LogHelper.e(ex.getMessage(), ex);
-            return false;
-        }
-    }
-    
+
     public void removeOneMessage(String messageId) throws ServiceDisconnectedException {
         VerificationUtil.ApiIsNull(myApi);
         LogHelper.i(String.format(Locale.getDefault(),
@@ -714,16 +701,6 @@ public class MessageApi extends ClientApi {
         LogHelper.i(String.format(Locale.getDefault(), "enter method removeAllMessage. "));
         try {
             myApi.removeAllMessage();
-        } catch (Exception ex) {
-            LogHelper.e(ex.getMessage(), ex);
-        }
-    }
-    
-    public void removeAllButRemainLockMessage() throws ServiceDisconnectedException {
-        VerificationUtil.ApiIsNull(myApi);
-        LogHelper.i(String.format(Locale.getDefault(), "enter method removeAllButRemainLockMessage. "));
-        try {
-            myApi.removeAllButRemainLockMessage();
         } catch (Exception ex) {
             LogHelper.e(ex.getMessage(), ex);
         }
@@ -1142,28 +1119,6 @@ public class MessageApi extends ClientApi {
         LogHelper.i(String.format(Locale.getDefault(), "enter method:recoveBlackMsgAll. "));
         try {
             return myApi.recoveBlackMsgAll();
-        } catch (Exception ex) {
-            LogHelper.e(ex.getMessage(), ex);
-        }
-        return 0;
-    }
-    
-    public int lockMessageById(String id) throws ServiceDisconnectedException {
-        VerificationUtil.ApiIsNull(myApi);
-        LogHelper.i(String.format(Locale.getDefault(), "enter method:lockMessageById. [id]=%s", id));
-        try {
-            return myApi.lockMessageById(id);
-        } catch (Exception ex) {
-            LogHelper.e(ex.getMessage(), ex);
-        }
-        return 0;
-    }
-    
-    public int unlockMessageById(String id) throws ServiceDisconnectedException {
-        VerificationUtil.ApiIsNull(myApi);
-        LogHelper.i(String.format(Locale.getDefault(), "enter method:unlockMessageById. [id]=%s", id));
-        try {
-            return myApi.unlockMessageById(id);
         } catch (Exception ex) {
             LogHelper.e(ex.getMessage(), ex);
         }
@@ -1628,18 +1583,6 @@ public class MessageApi extends ClientApi {
             LogHelper.e(ex.getMessage(), ex);
         }
     }
-    
-    public void removeButRemainLockMsgWithNotificationByThread(long threadId)
-            throws ServiceDisconnectedException {
-        LogHelper.i(String.format(Locale.getDefault(),
-                "enter method:removeButRemainLockMsgWithNotificationByThread. [threadId]=%d", threadId));
-        VerificationUtil.ApiIsNull(myApi);
-        try {
-            myApi.removeButRemainLockMsgWithNotificationByThread(threadId);
-        } catch (Exception ex) {
-            LogHelper.e(ex.getMessage(), ex);
-        }
-    }
 
     public void backupMessageList(List<SimpleMsg> simpleMsgList)
             throws ServiceDisconnectedException {
@@ -1838,7 +1781,7 @@ public class MessageApi extends ClientApi {
             LogHelper.e(ex.getMessage(), ex);
         }
     }
-    
+
     public void forwardGroupVideoFile(long thread_id, String conversationId, long sms_id,
             String id, int length, String groupId, boolean isRecord)
             throws ServiceDisconnectedException {
@@ -1853,7 +1796,7 @@ public class MessageApi extends ClientApi {
             LogHelper.i("id field value error");
             return;
         }
-        
+
         try {
             myApi.forwardGroupVideoFile(thread_id, conversationId, sms_id, id, length, groupId);
         } catch (Exception ex) {

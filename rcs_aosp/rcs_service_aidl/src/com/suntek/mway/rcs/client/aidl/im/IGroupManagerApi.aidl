@@ -32,24 +32,24 @@ interface IGroupManagerApi {
 
     String createGroupChat(String subject, in List<String> users);
 
-    int agreeToJoinGroup(String conversationId, String contributionId,
+    void agreeToJoinGroup(String conversationId, String contributionId,
             String chatUri, String subject, String numberData, long inviteTime);
 
-    int refuseToJoinGroup(String conversationId);
+    void refuseToJoinGroup(String conversationId);
 
-    int updateGroupSubject(String groupId, String newSubject);
+    void updateGroupSubject(String groupId, String newSubject);
 
     void modifyGroupMemo(String groupId, String memo);
 
-    int disbandGroupChat(String groupId);
+    void disbandGroupChat(String groupId);
 
-    int kickedOutOfGroupChat(String groupId, String number);
+    void kickedOutOfGroupChat(String groupId, String number);
 
-    int assignGroupChairman(String groupId, String number);
+    void assignGroupChairman(String groupId, String number);
 
-    int quitGroupChat(String groupId, String number);
-    int quitGroupChatEx(String groupId, String oldChairman, String newChairman);
-    int setMyAlias(String groupId, String alias);
+    void quitGroupChat(String groupId, String number);
+    void quitGroupChatEx(String groupId, String oldChairman, String newChairman);
+    void setMyAlias(String groupId, String alias);
 
     String getGroupChatMemberDisplayName(String groupId, String number);
 
@@ -62,9 +62,9 @@ interface IGroupManagerApi {
 
     GroupChatUser getGroupChairman(String groupId);
 
-    int inviteOneMemberToGroupChat(String groupId, String number);
+    void inviteOneMemberToGroupChat(String groupId, String number);
 
-    int inviteToJoinGroupChat(String groupId, in List<String> numbers);
+    void inviteToJoinGroupChat(String groupId, in List<String> numbers);
     
     GroupChatModel getLastGroupModel();
     
@@ -83,9 +83,7 @@ interface IGroupManagerApi {
 
     String getPublicAccountDomainName();
 
-    int refuseAssigedAsChairman(String chatUri, long inviteTime, String conversationId, String contributionId);
+    void refuseAssigedAsChairman(String chatUri, long inviteTime, String conversationId, String contributionId);
 
-    int acceptAssignedAsChairman(String chatUri, long inviteTime, String conversationId, String contributionId);
-    
-    int rejoinGroupChat(String chatUri);
+    void acceptAssignedAsChairman(String chatUri, long inviteTime, String conversationId, String contributionId);
 }
