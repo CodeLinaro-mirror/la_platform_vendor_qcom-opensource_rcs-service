@@ -25,9 +25,9 @@ package com.suntek.mway.rcs.client.aidl.im;
 public class OprResponse {
 
     public static final int SUCCESS = 200;
-    
+
     public static final int OFFLINE = 900;
-    
+
     public static final int OTHRE_ERROR = 999;
-    
+
 }
