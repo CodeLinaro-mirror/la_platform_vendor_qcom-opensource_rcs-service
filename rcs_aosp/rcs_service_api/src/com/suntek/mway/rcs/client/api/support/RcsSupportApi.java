@@ -22,12 +22,23 @@
  */
 package com.suntek.mway.rcs.client.api.support;
 
+import com.suntek.mway.rcs.client.aidl.constant.BroadcastConstants;
+import com.suntek.mway.rcs.client.aidl.setting.RcsUserProfileInfo;
+import com.suntek.mway.rcs.client.api.RCSServiceListener;
+import com.suntek.mway.rcs.client.api.autoconfig.RcsAccountApi;
+import com.suntek.mway.rcs.client.api.util.ServiceDisconnectedException;
+
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.os.RemoteException;
+import android.util.Log;
 
 /**
  * Dynamically detect the installation status of RCS components during runtime.
@@ -47,6 +58,16 @@ public class RcsSupportApi {
     private static final String RCS_PLUGIN_PACKAGE_NAME = "com.suntek.mway.rcs.app.plugin";
 
     private static final String RCS_PLUGIN_CENTER_PACKAGE_NAME = "com.cmri.rcs.plugincenter";
+
+    /**
+     * The package name of NativeUI module.
+     */
+    public static final String NATIVE_UI_PACKAGE_NAME = "com.suntek.mway.rcs.nativeui";
+
+    /**
+     * The package name of PublicAccount module.
+     */
+    public static final String PUBLIC_ACCOUNT_PACKAGE_NAME = "com.suntek.mway.rcs.publicaccount";
 
     /**
      * The Profile plug-in that provided by CMCC.
@@ -83,6 +104,9 @@ public class RcsSupportApi {
      */
     public static final int PLUGIN_PLUGIN_CENTER = 6;
 
+    private static final String TAG = "RCS_UI";
+    private static final int DMS_VERSION_UNKNOWN = -999;
+
     /**
      * Check that the RcsService module is been installed.
      *
@@ -107,7 +131,16 @@ public class RcsSupportApi {
         return isPackageInstalled(context, RCS_PLUGIN_CENTER_PACKAGE_NAME);
     }
 
-    private static boolean isPackageInstalled(Context context, String packageName) {
+    public static boolean isNativeUIInstalled(Context context) {
+        return isPackageInstalled(context, NATIVE_UI_PACKAGE_NAME);
+    }
+
+    public static boolean isPublicAccountInstalled(Context context) {
+        return isPackageInstalled(context, PUBLIC_ACCOUNT_PACKAGE_NAME);
+    }
+
+
+    public static boolean isPackageInstalled(Context context, String packageName) {
         PackageManager pm = context.getPackageManager();
         List<ApplicationInfo> installedApps = pm
                 .getInstalledApplications(PackageManager.GET_UNINSTALLED_PACKAGES);
@@ -120,6 +153,13 @@ public class RcsSupportApi {
 
         return false;
     }
+
+    private RcsAccountApi mAccountApi;
+    private Context mContext;
+
+    private boolean mIsRcsServiceInstalled;
+    private boolean mIsSimAvailableForRcs;
+
 
     /**
      * Dynamically detect the supported plug-in.
@@ -142,5 +182,96 @@ public class RcsSupportApi {
         }
 
         return supportedPluginIds;
+    }
+
+    public void init(Context context) {
+        mContext = context;
+        mIsRcsServiceInstalled = isRcsServiceInstalled(context);
+
+        mAccountApi = new RcsAccountApi();
+        if (mIsRcsServiceInstalled) {
+            init();
+        }
+    }
+
+    private void init() {
+        new Thread() {
+            @Override
+            public void run() {
+                initRcsAccountApi();
+            }
+        }.start();
+    }
+
+    private BroadcastReceiver userStatusChangedReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            mIsSimAvailableForRcs = isSimAvailableForRcs();
+        }
+    };
+
+    private void initRcsAccountApi() {
+        mAccountApi.init(mContext, new RCSServiceListener() {
+            @Override
+            public void onServiceDisconnected() throws RemoteException {
+                Log.d(TAG, "RcsAccountApi disconnected");
+            }
+
+            @Override
+            public void onServiceConnected() throws RemoteException {
+                Log.d(TAG, "RcsAccountApi connected");
+                mIsSimAvailableForRcs = isSimAvailableForRcs();
+
+                IntentFilter filter = new IntentFilter(BroadcastConstants.ACTION_DMS_USER_STATUS_CHANGED);
+                mContext.registerReceiver(userStatusChangedReceiver, filter);
+            }
+        });
+    }
+
+    /**
+     * Return whether the RCS is support. In general, use this method to define whether the RCS
+     * related UI entrance should display. The result might not accurate when it is still
+     * initializing. This is a compromise for performance.
+     * @param context
+     * @return Whether RCS is supported.
+     */
+    public boolean isRcsSupported() {
+        return mIsRcsServiceInstalled && mIsSimAvailableForRcs;
+    }
+
+    /**
+     * Return whether the RCS is online. The result might not accurate when it is still
+     * initializing. This is a compromise for performance.
+     * @param context
+     * @return Whether RCS is supported.
+     */
+    public boolean isOnline() {
+        if (!isRcsSupported()) {
+            return false;
+        }
+        try {
+            return mAccountApi.isOnline();
+        } catch (ServiceDisconnectedException e) {
+            Log.w(TAG, "Failed invoking isOnline(). " + e.getMessage());
+            return false;
+        }
+    }
+
+    private boolean isSimAvailableForRcs() {
+        int dmVersion = getDmVersion();
+        Log.d(TAG, "DM version is " + dmVersion);
+
+        // If the version is larger than 0, the SIM is available for RCS.
+        return dmVersion > 0;
+    }
+
+    private int getDmVersion() {
+        try {
+            RcsUserProfileInfo userProfile = mAccountApi.getRcsUserProfileInfo();
+            return Integer.valueOf(userProfile.getVersion());
+        } catch (Exception e) {
+            Log.w(TAG, "Failed getting DM version. " + e.getMessage());
+            return DMS_VERSION_UNKNOWN;
+        }
     }
 }
