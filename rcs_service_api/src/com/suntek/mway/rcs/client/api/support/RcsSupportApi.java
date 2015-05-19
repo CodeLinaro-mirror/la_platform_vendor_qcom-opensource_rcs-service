@@ -35,6 +35,7 @@ import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.RemoteException;
+import android.os.SystemProperties;
 import android.util.Log;
 
 import java.util.ArrayList;
@@ -97,6 +98,12 @@ public class RcsSupportApi {
     private static final String TAG = "RCS_UI";
     private static final int DMS_VERSION_UNKNOWN = -999;
 
+    private static final int RCS_DISABLED = 0;
+    private static final int RCS_ENABLED = 1;
+
+    private static final String PROPERTY_NAME_RCS_ENABLED = "persist.sys.rcs.enabled";
+    private static final String PROPERTY_NAME_DM_VERSION = "persist.sys.rcs.dm.version";
+
     /**
      * Check that the RcsService module is been installed.
      *
@@ -139,7 +146,6 @@ public class RcsSupportApi {
     private Context mContext;
 
     private boolean mIsRcsServiceInstalled;
-    private boolean mIsSimAvailableForRcs;
 
     /**
      * Dynamically detect the supported plug-in.
@@ -187,13 +193,6 @@ public class RcsSupportApi {
         }.start();
     }
 
-    private BroadcastReceiver userStatusChangedReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            mIsSimAvailableForRcs = isSimAvailableForRcs();
-        }
-    };
-
     private void initRcsAccountApi() {
         mAccountApi.init(mContext, new RCSServiceListener() {
             @Override
@@ -204,10 +203,6 @@ public class RcsSupportApi {
             @Override
             public void onServiceConnected() throws RemoteException {
                 Log.d(TAG, "RcsAccountApi connected");
-                mIsSimAvailableForRcs = isSimAvailableForRcs();
-
-                IntentFilter filter = new IntentFilter(BroadcastConstants.ACTION_DMS_USER_STATUS_CHANGED);
-                mContext.registerReceiver(userStatusChangedReceiver, filter);
             }
         });
     }
@@ -220,8 +215,7 @@ public class RcsSupportApi {
      * @return Whether RCS is supported.
      */
     public boolean isRcsSupported() {
-        return mIsRcsServiceInstalled && mIsSimAvailableForRcs;
-//        return true;
+        return isRcsEnabled() && mIsRcsServiceInstalled && isSimAvailableForRcs();
     }
 
     /**
@@ -249,11 +243,18 @@ public class RcsSupportApi {
 
     private int getDmVersion() {
         try {
-            RcsUserProfileInfo userProfile = mAccountApi.getRcsUserProfileInfo();
-            return Integer.valueOf(userProfile.getVersion());
+            int dmVersion = SystemProperties.getInt(PROPERTY_NAME_DM_VERSION, DMS_VERSION_UNKNOWN);
+            return dmVersion;
         } catch (Exception e) {
             Log.w(TAG, "Failed getting DM version. " + e.getMessage());
             return DMS_VERSION_UNKNOWN;
         }
+    }
+
+    private boolean isRcsEnabled() {
+        int rcsEnabled = SystemProperties.getInt(PROPERTY_NAME_RCS_ENABLED, RCS_ENABLED);
+        boolean isRcsEnabled = RCS_ENABLED == rcsEnabled;
+        Log.d(TAG, "isRcsEnabled(): " + isRcsEnabled + ", rcsEnabled: " + rcsEnabled);
+        return isRcsEnabled;
     }
 }

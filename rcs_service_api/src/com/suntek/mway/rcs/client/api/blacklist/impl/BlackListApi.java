@@ -182,4 +182,13 @@ public class BlackListApi extends ClientApi {
         }
         return null;
     }
+    
+    public void setProviderUri(String authorities, boolean bFirewall) throws ServiceDisconnectedException {
+    	VerificationUtil.ApiIsNull(myApi);
+        try {
+            myApi.setProviderUri(authorities, bFirewall);
+        } catch (Exception ex) {
+            LogHelper.e(ex.getMessage(), ex);
+        }
+    }
 }
