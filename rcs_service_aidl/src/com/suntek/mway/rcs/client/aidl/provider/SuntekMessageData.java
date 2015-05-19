@@ -61,6 +61,11 @@ public class SuntekMessageData {
     /** Table name of group */
     public static final String TABLE_CHAT_GROUP= "chatGroup";
     
+    /**
+     * Table name of capabilities
+     */
+    public static final String TABLE_CAPABILITIES = "capabilities";
+    
     public static final String TABLE_DIVICE_API_CHAT_GROUP = "group_chat_device_api";
     public static final String TABLE_DIVICE_API_CHAT_GROUP_USER = "group_chat_user_device_api";
     public static final String TABLE_DIVICE_API_MESSAGE = "message_device_api";
@@ -74,6 +79,9 @@ public class SuntekMessageData {
     
     /** The Constant CHAT_THREAD_CONTENT_URI. */
     public static final Uri CHAT_THREAD_CONTENT_URI = Uri.parse("content://" + MESSAGE_AUTHORITY + "/" + TABLE_MESSAGE_THREAD);
+    
+    /** The Constant CHAT_THREAD_CONTENT_URI. */
+    public static final Uri CAPABILITIES_CONTENT_URI = Uri.parse("content://" + MESSAGE_AUTHORITY + "/" + TABLE_CAPABILITIES);
     
     /** The Constant GROUP_CHAT_DIVICE_API_CONTENT_URI. */
     public static final Uri GROUP_CHAT_DIVICE_API_CONTENT_URI = Uri.parse("content://" + MESSAGE_AUTHORITY + "/" + TABLE_DIVICE_API_CHAT_GROUP);
@@ -188,6 +196,11 @@ public class SuntekMessageData {
      * Message status about message is sent failure.
      */
     public static final int MSG_STATE_SEND_FAIL = 128;
+    
+    /**
+     * Message status about message is order send.
+     */
+    public static final int MSG_STATE_ORDER_SEND = -2;
 
     /**
      * Message status about video download failure.
@@ -221,6 +234,9 @@ public class SuntekMessageData {
 
     /** The message which is burn message. */
     public static final int MSG_BURN_AFTER_READ_FLAG = 1;
+    
+    /** The message has been locked. */
+    public static final int MSG_LOCKED = 3;
 
     /** The Constant MSG_BAR_CYCLE_NONE. */
     public static final int MSG_BAR_CYCLE_NONE = 0;
@@ -233,7 +249,7 @@ public class SuntekMessageData {
 
     /** The message has been burned. */
     public static final int MSG_BURN_HAS_BEEN_BURNED = 2;
-
+    
     /** The message which not blacklist message */
     public static final int MSG_BLACK_NOT = 0;
 
@@ -421,4 +437,9 @@ public class SuntekMessageData {
      * Column name about new message of store type.
      */
     public static final int STORE_TYPE_NEW_MSG = 3;
+    
+    /**
+     * Column name about order time expire interval second.
+     */
+    public static final int ORDER_TIME_EXPIRE_INTERVAL_SECOND = 2;
 }

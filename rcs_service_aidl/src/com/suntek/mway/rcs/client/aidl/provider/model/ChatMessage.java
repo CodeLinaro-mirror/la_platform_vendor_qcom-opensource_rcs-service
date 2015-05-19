@@ -28,6 +28,8 @@
  */
 package com.suntek.mway.rcs.client.aidl.provider.model;
 
+import com.suntek.mway.rcs.client.aidl.provider.SuntekMessageData;
+
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -705,6 +707,23 @@ public class ChatMessage implements Parcelable, Comparable<ChatMessage> {
     }
 
     public int getDuration() {
+        if( duration != 0 ) {
+            return duration;
+        } else {
+            try {
+                switch( msgType ) {
+                    case SuntekMessageData.MSG_TYPE_AUDIO:
+                        duration = Integer.parseInt(data.substring("[audio]".length()).split("-")[0]);
+                        break ;
+                    case SuntekMessageData.MSG_TYPE_VIDEO:
+                        duration = Integer.parseInt(data.substring("[video]".length()).split("-")[0]);
+                        break ;
+                }
+            } catch (Exception e) {
+                // TODO Auto-generated catch block
+                
+            }
+        }
         return duration;
     }
 
