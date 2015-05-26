@@ -24,7 +24,6 @@ package com.suntek.mway.rcs.client.api.util;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import android.content.Context;
@@ -71,9 +70,8 @@ public class VerificationUtil {
     public static List<String> formatNumbers(List<String> numbers) {
         List<String> re = new ArrayList<String>();
         for (String number : numbers) {
-            re.add(VerificationUtil.formatWithout86(VerificationUtil.getNumberFromUri(number)).replaceAll(" ", "").replaceAll("-", ""));
+            re.add(formatNumber(number));
         }
-        Collections.sort(re);
         return re;
     }
 
@@ -234,9 +232,5 @@ public class VerificationUtil {
             uriStr = uriStr.substring(0, pos);
         }
         return uriStr;
-    }
-    
-    public static boolean isOrderTimeExpired(long orderTime) {
-        return orderTime > System.currentTimeMillis() + SuntekMessageData.ORDER_TIME_EXPIRE_INTERVAL_SECOND * 1000;
     }
 }
