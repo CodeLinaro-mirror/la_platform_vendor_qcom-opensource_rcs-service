@@ -178,7 +178,7 @@ interface IEmoticonApi {
      */
     //void authUseEmoticon( in Map paramMap, IEmoticonCallbackApi callback );
     
-    boolean isCanSend(String emoticonId);
+    void isCanSend(String emoticonId, String phone, IEmoticonCanSendCallback cansendCallback);
     
     /**
      * Gets the storage root path.
@@ -217,8 +217,4 @@ interface IEmoticonApi {
 */
 
 //    ResultBO doLogout(String userPhone, String date);
-
-	boolean isEmojiStoreInstall();
-	
-	void startEmojiStoreApp();
 }
