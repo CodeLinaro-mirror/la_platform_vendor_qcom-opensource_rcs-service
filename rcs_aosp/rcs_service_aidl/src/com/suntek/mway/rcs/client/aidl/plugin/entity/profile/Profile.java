@@ -20,27 +20,17 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
+
 package com.suntek.mway.rcs.client.aidl.plugin.entity.profile;
+
+import android.os.Parcel;
+import android.os.Parcelable;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-
-/**
- * <p>Title: The profile entity class</p>
- * <p>Description: the profile include the home address, the email and so on</p>
- * <p>Copyright: Copyright (c) 2014</p>
- * <p>Company: pci-suntek</p>.
- *
- * @author zrq
- * @version 1.0
- */
-public class Profile extends BaseModel implements Parcelable,Serializable
-{
+public class Profile extends BaseModel implements Parcelable, Serializable {
 
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = -8351378268771321120L;
@@ -48,60 +38,58 @@ public class Profile extends BaseModel implements Parcelable,Serializable
     /** The home address. */
     private String homeAddress;
 
-      /** The email. */
-      private String email;
+    /** The email. */
+    private String email;
 
-      /** The birthday. */
-      private String birthday;
+    /** The birthday. */
+    private String birthday;
 
-      /** The company name. */
-      private String companyName;
+    /** The company name. */
+    private String companyName;
 
-      /** The company duty. */
-      private String companyDuty;
+    /** The company duty. */
+    private String companyDuty;
 
-      /** The company tel. */
-      private String companyTel;
+    /** The company tel. */
+    private String companyTel;
 
-      /** The company address. */
-      private String companyAddress;
+    /** The company address. */
+    private String companyAddress;
 
-      /** The company fax. */
-      private String companyFax;
+    /** The company fax. */
+    private String companyFax;
 
-      /** The first name. */
-      private String firstName;
+    /** The first name. */
+    private String firstName;
 
-      /** The last name. */
-      private String lastName;
+    /** The last name. */
+    private String lastName;
 
-      /** The other tels. */
-      private ArrayList<TelephoneModel> otherTels;
+    /** The other tels. */
+    private ArrayList<TelephoneModel> otherTels;
 
-      /**
-       * Instantiates a new profile.
-       */
-      public Profile()
-      {}
+    /**
+     * Instantiates a new profile.
+     */
+    public Profile() {
+    }
 
-      /**
-       * Instantiates a new profile.
-       *
-       * @param source the source
-       */
-      public Profile( Parcel source )
-      {
-          readFromParcel( source );
-      }
+    /**
+     * Instantiates a new profile.
+     *
+     * @param source the source
+     */
+    public Profile(Parcel source) {
+        readFromParcel(source);
+    }
 
-      /**
+    /**
      * The parcel describe contents, defaul is 0.
      *
      * @return the int
      */
     @Override
-    public int describeContents()
-    {
+    public int describeContents() {
         return 0;
     }
 
@@ -114,19 +102,18 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      * @param flags the flags
      */
     @Override
-    public void writeToParcel( Parcel dest, int flags )
-    {
-        super.writeToParcel( dest,flags );
-        dest.writeString( homeAddress );
-        dest.writeString( email );
-        dest.writeString( birthday );
-        dest.writeString( companyName );
-        dest.writeString( companyDuty );
-        dest.writeString( companyTel );
-        dest.writeString( companyAddress );
-        dest.writeString( companyFax );
-        dest.writeString( this.firstName );
-        dest.writeString( this.lastName );
+    public void writeToParcel(Parcel dest, int flags) {
+        super.writeToParcel(dest, flags);
+        dest.writeString(homeAddress);
+        dest.writeString(email);
+        dest.writeString(birthday);
+        dest.writeString(companyName);
+        dest.writeString(companyDuty);
+        dest.writeString(companyTel);
+        dest.writeString(companyAddress);
+        dest.writeString(companyFax);
+        dest.writeString(this.firstName);
+        dest.writeString(this.lastName);
         dest.writeList(otherTels);
     }
 
@@ -135,12 +122,10 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      * write variables variables sequence should be consistent or not the
      * correct results
      *
-     * @param source
-     *            The parcel stream
+     * @param source The parcel stream
      */
-    public void readFromParcel( Parcel source )
-    {
-        super.readFromParcel( source );
+    public void readFromParcel(Parcel source) {
+        super.readFromParcel(source);
         homeAddress = source.readString();
         email = source.readString();
         birthday = source.readString();
@@ -157,17 +142,16 @@ public class Profile extends BaseModel implements Parcelable,Serializable
     }
 
     /** The parcel creator. */
-    public static final Parcelable.Creator<Profile>    CREATOR    = new Parcelable.Creator<Profile>() {
+    public static final Parcelable.Creator<Profile> CREATOR =
+            new Parcelable.Creator<Profile>() {
         @Override
-        public Profile createFromParcel( Parcel source )
-        {
-            return new Profile( source );
+        public Profile createFromParcel(Parcel source) {
+            return new Profile(source);
         }
 
         @Override
-        public Profile[] newArray( int size )
-        {
-            return new Profile[ size ];
+        public Profile[] newArray(int size) {
+            return new Profile[size];
         }
     };
 
@@ -176,8 +160,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the home address
      */
-    public String getHomeAddress()
-    {
+    public String getHomeAddress() {
         return homeAddress;
     }
 
@@ -186,8 +169,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param homeAddress the new home address
      */
-    public void setHomeAddress( String homeAddress )
-    {
+    public void setHomeAddress(String homeAddress) {
         this.homeAddress = homeAddress;
     }
 
@@ -196,8 +178,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the email
      */
-    public String getEmail()
-    {
+    public String getEmail() {
         return email;
     }
 
@@ -206,8 +187,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param email the new email
      */
-    public void setEmail( String email )
-    {
+    public void setEmail(String email) {
         this.email = email;
     }
 
@@ -216,8 +196,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the birthday
      */
-    public String getBirthday()
-    {
+    public String getBirthday() {
         return birthday;
     }
 
@@ -226,8 +205,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param birthday the new birthday
      */
-    public void setBirthday( String birthday )
-    {
+    public void setBirthday(String birthday) {
         this.birthday = birthday;
     }
 
@@ -236,8 +214,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the company name
      */
-    public String getCompanyName()
-    {
+    public String getCompanyName() {
         return companyName;
     }
 
@@ -246,8 +223,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param companyName the new company name
      */
-    public void setCompanyName( String companyName )
-    {
+    public void setCompanyName(String companyName) {
         this.companyName = companyName;
     }
 
@@ -256,8 +232,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the company duty
      */
-    public String getCompanyDuty()
-    {
+    public String getCompanyDuty() {
         return companyDuty;
     }
 
@@ -266,8 +241,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param companyDuty the new company duty
      */
-    public void setCompanyDuty( String companyDuty )
-    {
+    public void setCompanyDuty(String companyDuty) {
         this.companyDuty = companyDuty;
     }
 
@@ -276,8 +250,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the company tel
      */
-    public String getCompanyTel()
-    {
+    public String getCompanyTel() {
         return companyTel;
     }
 
@@ -286,8 +259,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param companyTel the new company tel
      */
-    public void setCompanyTel( String companyTel )
-    {
+    public void setCompanyTel(String companyTel) {
         this.companyTel = companyTel;
     }
 
@@ -296,8 +268,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the company address
      */
-    public String getCompanyAddress()
-    {
+    public String getCompanyAddress() {
         return companyAddress;
     }
 
@@ -306,8 +277,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param companyAddress the new company address
      */
-    public void setCompanyAddress( String companyAddress )
-    {
+    public void setCompanyAddress(String companyAddress) {
         this.companyAddress = companyAddress;
     }
 
@@ -316,8 +286,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @return the company fax
      */
-    public String getCompanyFax()
-    {
+    public String getCompanyFax() {
         return companyFax;
     }
 
@@ -326,12 +295,9 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      *
      * @param companyFax the new company fax
      */
-    public void setCompanyFax( String companyFax )
-    {
+    public void setCompanyFax(String companyFax) {
         this.companyFax = companyFax;
     }
-
-
 
     /**
      * Gets the first name.
@@ -426,7 +392,7 @@ public class Profile extends BaseModel implements Parcelable,Serializable
      * @return the other tels
      */
     public ArrayList<TelephoneModel> getOtherTels() {
-        if(otherTels == null){
+        if (otherTels == null) {
             return new ArrayList<TelephoneModel>();
         }
         return otherTels;
@@ -442,23 +408,24 @@ public class Profile extends BaseModel implements Parcelable,Serializable
     }
 
     /*
-     * @see com.suntek.mway.rcs.client.api.plugin.entity.profile.BaseModel#toString()
+     * @see
+     * com.suntek.mway.rcs.client.api.plugin.entity.profile.BaseModel#toString()
      */
     @Override
     public String toString() {
         List<String> list = new ArrayList<String>();
-        list.add("homeAddress="+ this.homeAddress);
-        list.add("email="+ this.email);
-        list.add("birthday="+ this.birthday);
-        list.add("companyName="+ this.companyName);
-        list.add("companyDuty="+ this.companyDuty);
-        list.add("companyTel="+ this.companyTel);
-        list.add("companyAddress="+ this.companyAddress);
-        list.add("companyFax="+ this.companyFax);
-        list.add("firstName="+ this.firstName);
-        list.add("lastName="+ this.lastName);
-        list.add("otherTels="+ (this.otherTels == null ? null : this.otherTels.toString()));
-        list.add("account="+getAccount());
+        list.add("homeAddress=" + this.homeAddress);
+        list.add("email=" + this.email);
+        list.add("birthday=" + this.birthday);
+        list.add("companyName=" + this.companyName);
+        list.add("companyDuty=" + this.companyDuty);
+        list.add("companyTel=" + this.companyTel);
+        list.add("companyAddress=" + this.companyAddress);
+        list.add("companyFax=" + this.companyFax);
+        list.add("firstName=" + this.firstName);
+        list.add("lastName=" + this.lastName);
+        list.add("otherTels=" + (this.otherTels == null ? null : this.otherTels.toString()));
+        list.add("account=" + getAccount());
         list.add("etag=" + getEtag());
         return list.toString();
     }

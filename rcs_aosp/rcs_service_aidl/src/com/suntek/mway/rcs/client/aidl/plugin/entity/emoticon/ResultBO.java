@@ -20,74 +20,54 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
+
 package com.suntek.mway.rcs.client.aidl.plugin.entity.emoticon;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/**
- * <p>
- * Title: The emotion result entity class
- * </p>
- * <p>
- * Description: The emotion result entity class, identify the result if succ and
- * result additional object, different conditions have different result
- * </p>
- * <p>
- * Copyright: Copyright (c) 2014
- * </p>
- * <p>
- * Company: pci-suntek
- * </p>
- *
- * @author zrq
- * @version 1.0
- *
- */
-public class ResultBO implements Parcelable
-{
+public class ResultBO implements Parcelable {
     /** The result succ flag, true is succ, otherwise it is fail. */
-    private boolean                                        resultFlag;
+    private boolean resultFlag;
 
     /** The result info. */
-    private String                                        resultMsg;
+    private String resultMsg;
+
     /**
      * The result additional object, different conditions have different result
      * object.
      */
-    private Object                                        resultObj;
+    private Object resultObj;
 
     /**
      * The parcel creator
      */
-    public static final Parcelable.Creator<ResultBO>    CREATOR    = new Parcelable.Creator<ResultBO>() {
+    public static final Parcelable.Creator<ResultBO> CREATOR =
+            new Parcelable.Creator<ResultBO>() {
         @Override
-        public ResultBO createFromParcel( Parcel source )
-        {
-            return new ResultBO( source );
+        public ResultBO createFromParcel(Parcel source) {
+            return new ResultBO(source);
         }
 
         @Override
-        public ResultBO[] newArray( int size )
-        {
-            return new ResultBO[ size ];
+        public ResultBO[] newArray(int size) {
+            return new ResultBO[size];
         }
     };
 
     /**
      * Instantiates a new result entity.
      */
-    public ResultBO()
-    {}
+    public ResultBO() {
+    }
 
     /**
      * Instantiates a new result entity from parcel.
      *
      * @param source the parcel source.
      */
-    public ResultBO( Parcel source )
-    {
-        readFromParcel( source );
+    public ResultBO(Parcel source) {
+        readFromParcel(source);
     }
 
     /**
@@ -95,17 +75,16 @@ public class ResultBO implements Parcelable
      * variables and read the ordering of the variables should be consistent or
      * not the correct results.
      *
-     * @param dest
-     *            The parcel stream
-     * @param flags
-     *            The write to parcel flag
+     * @param dest The parcel stream
+     * @param flags The write to parcel flag
      */
     @Override
-    public void writeToParcel( Parcel dest, int flags )
-    {
-        dest.writeBooleanArray( new boolean[] { resultFlag } );
-        dest.writeString( resultMsg );
-        dest.writeValue( resultObj );
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeBooleanArray(new boolean[] {
+            resultFlag
+        });
+        dest.writeString(resultMsg);
+        dest.writeValue(resultObj);
     }
 
     /**
@@ -113,24 +92,21 @@ public class ResultBO implements Parcelable
      * write variables variables sequence should be consistent or not the
      * correct results
      *
-     * @param source
-     *            The parcel stream
+     * @param source The parcel stream
      */
-    public void readFromParcel( Parcel source )
-    {
-        boolean[] val = new boolean[ 1 ];
-        source.readBooleanArray( val );
-        resultFlag = val[ 0 ];
+    public void readFromParcel(Parcel source) {
+        boolean[] val = new boolean[1];
+        source.readBooleanArray(val);
+        resultFlag = val[0];
         resultMsg = source.readString();
-        resultObj = source.readValue( this.getClass().getClassLoader() );
+        resultObj = source.readValue(this.getClass().getClassLoader());
     }
 
     /**
      * The parcel describe contents, defaul is 0.
      */
     @Override
-    public int describeContents()
-    {
+    public int describeContents() {
         return 0;
     }
 
@@ -139,19 +115,16 @@ public class ResultBO implements Parcelable
      *
      * @return true, if is result succ
      */
-    public boolean isResultFlag()
-    {
+    public boolean isResultFlag() {
         return resultFlag;
     }
 
     /**
      * Sets the result flag.
      *
-     * @param resultFlag
-     *            the new result flag
+     * @param resultFlag the new result flag
      */
-    public void setResultFlag( boolean resultFlag )
-    {
+    public void setResultFlag(boolean resultFlag) {
         this.resultFlag = resultFlag;
     }
 
@@ -160,19 +133,16 @@ public class ResultBO implements Parcelable
      *
      * @return the result info
      */
-    public String getResultMsg()
-    {
+    public String getResultMsg() {
         return resultMsg;
     }
 
     /**
      * Sets the result info.
      *
-     * @param resultMsg
-     *            the new result info.
+     * @param resultMsg the new result info.
      */
-    public void setResultMsg( String resultMsg )
-    {
+    public void setResultMsg(String resultMsg) {
         this.resultMsg = resultMsg;
     }
 
@@ -181,19 +151,16 @@ public class ResultBO implements Parcelable
      *
      * @return the result object
      */
-    public Object getResultObj()
-    {
+    public Object getResultObj() {
         return resultObj;
     }
 
     /**
      * Sets the result object.
      *
-     * @param resultObj
-     *            the new result object
+     * @param resultObj the new result object
      */
-    public void setResultObj( Object resultObj )
-    {
+    public void setResultObj(Object resultObj) {
         this.resultObj = resultObj;
     }
 
