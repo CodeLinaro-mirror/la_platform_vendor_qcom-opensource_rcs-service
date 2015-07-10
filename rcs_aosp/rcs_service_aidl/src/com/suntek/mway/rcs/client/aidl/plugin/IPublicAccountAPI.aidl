@@ -1,17 +1,17 @@
 /*
  * Copyright (c) 2014 pci-suntektech Technologies, Inc.  All Rights Reserved.
  * pci-suntektech Technologies Proprietary and Confidential.
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to
  * deal in the Software without restriction, including without limitation the
  * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
  * sell copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -33,21 +33,21 @@ import com.suntek.mway.rcs.client.aidl.plugin.entity.pubacct.PublicAccounts;
  * <p>Description: The public account api implemented by the plugin center, The client app will invoke the plugin center by this interface</p>
  * <p>Copyright: Copyright (c) 2014</p>
  * <p>Company: pci-suntek</p>
- * 
+ *
  * @author zrq
  * @version 1.0
- * 
+ *
  */
 interface IPublicAccountAPI
 {
-    
+
     /**
      * Check plugin status.
-     * 
+     *
      * @return true, if successful
      */
     boolean checkPluginStatus();
-    
+
     /**
      * follow some public account.
      *
@@ -89,7 +89,7 @@ interface IPublicAccountAPI
      *         return invoke result if it has exception
      */
     boolean getPreMessage( String uuid, String timestamp, int order, int pageSize, int pageNum );
-    
+
     /**
      * query the public account detail info.
      *
@@ -111,7 +111,7 @@ interface IPublicAccountAPI
      *         return invoke result if it has exception
      */
     boolean getPublicList( String keywords, int pageSize, int pageNum, int order );
-    
+
     /**
      * query the public account's menu info.
      *
@@ -134,19 +134,19 @@ interface IPublicAccountAPI
      */
     MsgContent parseContentMessage( String xml );
 
-    
+
     /**
      * register the public account callback handler
      * @param callback the public account callback handler
      */
     void registerCallback( IPublicAccountCallbackAPI callback );
-    
+
     /**
      * unregister the registered public account callback handler
      * @param callback the public account callback handler
      */
-    void unregisterCallback( IPublicAccountCallbackAPI callback );   
-    
+    void unregisterCallback( IPublicAccountCallbackAPI callback );
+
     /**
      * get recommend public account.
      *
@@ -156,7 +156,7 @@ interface IPublicAccountAPI
      * @return the query result of recommend public account
      */
     boolean getRecommendPublic(int type, int pagesize, int pagenum);
-    
+
      /**
      * query the public account detail info from database cache.
      *
@@ -164,7 +164,7 @@ interface IPublicAccountAPI
      * @return the public accounts detail entity
      */
     PublicAccountsDetail getPublicDetailCache( String uuid );
-    
+
     /**
      * query the user had follow public account.
      *
@@ -175,7 +175,7 @@ interface IPublicAccountAPI
      * @return the list of public accounts entity
      */
     List<PublicAccounts> getUserSubscribePublicListCache( int order, int pageSize, int pageNum );
-    
+
     /**
      * set accept status.
      *

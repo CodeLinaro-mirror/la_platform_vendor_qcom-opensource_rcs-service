@@ -46,7 +46,7 @@ public class MenuInfoMode implements Parcelable{
      * Instantiates a new menu info mode.
      */
     public MenuInfoMode(){
-    
+
     }
 
     /**

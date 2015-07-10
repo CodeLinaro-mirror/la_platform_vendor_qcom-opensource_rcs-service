@@ -43,7 +43,7 @@ package com.suntek.mway.rcs.client.aidl.provider.model;
  * <p>
  * Company: pci-suntek
  * </p>
- * 
+ *
  * @author YFB
  * @version 1.0
  */

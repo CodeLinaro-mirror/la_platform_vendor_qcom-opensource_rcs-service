@@ -722,7 +722,7 @@ public class BroadcastConstants {
     public static final String BC_VERSION = "version";
 
     /** The Constant BC_ERROR_TYPE. */
-    public static final String BC_ERROR_TYPE = "errorType"; 
+    public static final String BC_ERROR_TYPE = "errorType";
 
     /** The Constant BC_ERROR_CODE. */
     public static final String BC_ERROR_CODE = "errorCode";
