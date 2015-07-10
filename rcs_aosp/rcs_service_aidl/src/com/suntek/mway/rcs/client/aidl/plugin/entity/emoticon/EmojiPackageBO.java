@@ -20,110 +20,96 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
+
 package com.suntek.mway.rcs.client.aidl.plugin.entity.emoticon;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/**
- * <p>Title: The emoticon package entity class</p>
- * <p>Description: The emoticon package entity save some package info, such as package id, package name and so on</p>
- * <p>Copyright: Copyright (c) 2014</p>
- * <p>Company: pci-suntek</p>
- *
- * @author zrq
- * @version 1.0
- *
- */
-public class EmojiPackageBO implements Parcelable
-{
+public class EmojiPackageBO implements Parcelable {
 
-      /** The package id. */
-      private String packageId;
+    /** The package id. */
+    private String packageId;
 
-      /** The package name. */
-      private String packageName;
+    /** The package name. */
+    private String packageName;
 
-      /** The package icon. */
-      private String packageIcon;
+    /** The package icon. */
+    private String packageIcon;
 
-      /** The package size. */
-      private String packageSize;
+    /** The package size. */
+    private String packageSize;
 
-      /** The package state. 1 had buyed, 0 havnt buyed*/
-      private String packageState;
+    /** The package state. 1 had buyed, 0 havnt buyed */
+    private String packageState;
 
-      /** The package price. */
-      private String packagePrice;
+    /** The package price. */
+    private String packagePrice;
 
-      /** The package use limited time. */
-      private String packageUseTime;
+    /** The package use limited time. */
+    private String packageUseTime;
 
-      /** The package cp id. */
-      private String packageCpId;
+    /** The package cp id. */
+    private String packageCpId;
 
-      /** The package cp name. */
-      private String packageCpName;
+    /** The package cp name. */
+    private String packageCpName;
 
-      /** The package description. */
-      private String packageDesc;
+    /** The package description. */
+    private String packageDesc;
 
-      /** The package zip icon. */
-      private String packageZipIcon;
+    /** The package zip icon. */
+    private String packageZipIcon;
 
-      /** The package zip name. */
-      private String packageZipName;
+    /** The package zip name. */
+    private String packageZipName;
 
-      /** The package zip path. */
-      private String packageZipPath;
+    /** The package zip path. */
+    private String packageZipPath;
 
-        /**
-         * The parcel describe contents, defaul is 0.
-         *
-         * @return the int
-         */
+    /**
+     * The parcel describe contents, defaul is 0.
+     *
+     * @return the int
+     */
     @Override
-    public int describeContents()
-    {
+    public int describeContents() {
         return 0;
     }
 
     /**
-     * Write the emoticon package entity to parcel stream. Pay attention to read and
-     * write variables variables sequence should be consistent or not the
+     * Write the emoticon package entity to parcel stream. Pay attention to read
+     * and write variables variables sequence should be consistent or not the
      * correct results
      *
      * @param dest the dest
      * @param flags the flags
      */
     @Override
-    public void writeToParcel( Parcel dest, int flags )
-    {
-        dest.writeString( packageId );
-        dest.writeString( packageName );
-        dest.writeString( packageIcon );
-        dest.writeString( packageSize );
-        dest.writeString( packageState );
-        dest.writeString( packagePrice );
-        dest.writeString( packageUseTime );
-        dest.writeString( packageCpId );
-        dest.writeString( packageCpName );
-        dest.writeString( packageDesc );
-        dest.writeString( packageZipIcon );
-        dest.writeString( packageZipName );
-        dest.writeString( packageZipPath );
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(packageId);
+        dest.writeString(packageName);
+        dest.writeString(packageIcon);
+        dest.writeString(packageSize);
+        dest.writeString(packageState);
+        dest.writeString(packagePrice);
+        dest.writeString(packageUseTime);
+        dest.writeString(packageCpId);
+        dest.writeString(packageCpName);
+        dest.writeString(packageDesc);
+        dest.writeString(packageZipIcon);
+        dest.writeString(packageZipName);
+        dest.writeString(packageZipPath);
     }
 
     /**
-     * Create the emoticon package entity from parcel stream. Pay attention to read and
-     * write variables variables sequence should be consistent or not the
-     * correct results
+     * Create the emoticon package entity from parcel stream. Pay attention to
+     * read and write variables variables sequence should be consistent or not
+     * the correct results
      *
-     * @param source
-     *            The parcel stream
+     * @param source The parcel stream
      */
-    public void readFromParcel( Parcel source )
-    {
+    public void readFromParcel(Parcel source) {
         packageId = source.readString();
         packageName = source.readString();
         packageIcon = source.readString();
@@ -140,34 +126,32 @@ public class EmojiPackageBO implements Parcelable
     }
 
     /** The parcel creator. */
-    public static final Parcelable.Creator<EmojiPackageBO>    CREATOR    = new Parcelable.Creator<EmojiPackageBO>() {
+    public static final Parcelable.Creator<EmojiPackageBO> CREATOR =
+            new Parcelable.Creator<EmojiPackageBO>() {
         @Override
-        public EmojiPackageBO createFromParcel( Parcel source )
-        {
-            return new EmojiPackageBO( source );
+        public EmojiPackageBO createFromParcel(Parcel source) {
+            return new EmojiPackageBO(source);
         }
 
         @Override
-        public EmojiPackageBO[] newArray( int size )
-        {
-            return new EmojiPackageBO[ size ];
+        public EmojiPackageBO[] newArray(int size) {
+            return new EmojiPackageBO[size];
         }
     };
 
     /**
      * Instantiates a new emoji package bo.
      */
-    public EmojiPackageBO()
-    {}
+    public EmojiPackageBO() {
+    }
 
     /**
      * Instantiates a new emoji package bo.
      *
      * @param source the source
      */
-    public EmojiPackageBO( Parcel source )
-    {
-        readFromParcel( source );
+    public EmojiPackageBO(Parcel source) {
+        readFromParcel(source);
     }
 
     /**
@@ -175,8 +159,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package id
      */
-    public String getPackageId()
-    {
+    public String getPackageId() {
         return packageId;
     }
 
@@ -185,8 +168,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageId the new package id
      */
-    public void setPackageId( String packageId )
-    {
+    public void setPackageId(String packageId) {
         this.packageId = packageId;
     }
 
@@ -195,8 +177,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package name
      */
-    public String getPackageName()
-    {
+    public String getPackageName() {
         return packageName;
     }
 
@@ -205,8 +186,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageName the new package name
      */
-    public void setPackageName( String packageName )
-    {
+    public void setPackageName(String packageName) {
         this.packageName = packageName;
     }
 
@@ -215,8 +195,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package icon
      */
-    public String getPackageIcon()
-    {
+    public String getPackageIcon() {
         return packageIcon;
     }
 
@@ -225,8 +204,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageIcon the new package icon
      */
-    public void setPackageIcon( String packageIcon )
-    {
+    public void setPackageIcon(String packageIcon) {
         this.packageIcon = packageIcon;
     }
 
@@ -235,8 +213,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package size
      */
-    public String getPackageSize()
-    {
+    public String getPackageSize() {
         return packageSize;
     }
 
@@ -245,8 +222,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageSize the new package size
      */
-    public void setPackageSize( String packageSize )
-    {
+    public void setPackageSize(String packageSize) {
         this.packageSize = packageSize;
     }
 
@@ -255,8 +231,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package state
      */
-    public String getPackageState()
-    {
+    public String getPackageState() {
         return packageState;
     }
 
@@ -265,8 +240,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageState the new package state
      */
-    public void setPackageState( String packageState )
-    {
+    public void setPackageState(String packageState) {
         this.packageState = packageState;
     }
 
@@ -275,8 +249,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package price
      */
-    public String getPackagePrice()
-    {
+    public String getPackagePrice() {
         return packagePrice;
     }
 
@@ -285,8 +258,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packagePrice the new package price
      */
-    public void setPackagePrice( String packagePrice )
-    {
+    public void setPackagePrice(String packagePrice) {
         this.packagePrice = packagePrice;
     }
 
@@ -295,8 +267,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package use limited time
      */
-    public String getPackageUseTime()
-    {
+    public String getPackageUseTime() {
         return packageUseTime;
     }
 
@@ -305,8 +276,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageUseTime the new package use limited time
      */
-    public void setPackageUseTime( String packageUseTime )
-    {
+    public void setPackageUseTime(String packageUseTime) {
         this.packageUseTime = packageUseTime;
     }
 
@@ -315,8 +285,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package cp id
      */
-    public String getPackageCpId()
-    {
+    public String getPackageCpId() {
         return packageCpId;
     }
 
@@ -325,8 +294,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageCpId the new package cp id
      */
-    public void setPackageCpId( String packageCpId )
-    {
+    public void setPackageCpId(String packageCpId) {
         this.packageCpId = packageCpId;
     }
 
@@ -335,8 +303,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package cp name
      */
-    public String getPackageCpName()
-    {
+    public String getPackageCpName() {
         return packageCpName;
     }
 
@@ -345,8 +312,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageCpName the new package cp name
      */
-    public void setPackageCpName( String packageCpName )
-    {
+    public void setPackageCpName(String packageCpName) {
         this.packageCpName = packageCpName;
     }
 
@@ -355,8 +321,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package description
      */
-    public String getPackageDesc()
-    {
+    public String getPackageDesc() {
         return packageDesc;
     }
 
@@ -365,8 +330,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageDesc the new package description
      */
-    public void setPackageDesc( String packageDesc )
-    {
+    public void setPackageDesc(String packageDesc) {
         this.packageDesc = packageDesc;
     }
 
@@ -375,8 +339,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package zip icon
      */
-    public String getPackageZipIcon()
-    {
+    public String getPackageZipIcon() {
         return packageZipIcon;
     }
 
@@ -385,8 +348,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageZipIcon the new package zip icon
      */
-    public void setPackageZipIcon( String packageZipIcon )
-    {
+    public void setPackageZipIcon(String packageZipIcon) {
         this.packageZipIcon = packageZipIcon;
     }
 
@@ -395,8 +357,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package zip name
      */
-    public String getPackageZipName()
-    {
+    public String getPackageZipName() {
         return packageZipName;
     }
 
@@ -405,8 +366,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageZipName the new package zip name
      */
-    public void setPackageZipName( String packageZipName )
-    {
+    public void setPackageZipName(String packageZipName) {
         this.packageZipName = packageZipName;
     }
 
@@ -415,8 +375,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @return the package zip path
      */
-    public String getPackageZipPath()
-    {
+    public String getPackageZipPath() {
         return packageZipPath;
     }
 
@@ -425,8 +384,7 @@ public class EmojiPackageBO implements Parcelable
      *
      * @param packageZipPath the new package zip path
      */
-    public void setPackageZipPath( String packageZipPath )
-    {
+    public void setPackageZipPath(String packageZipPath) {
         this.packageZipPath = packageZipPath;
     }
 

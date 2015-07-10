@@ -20,73 +20,53 @@
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
+
 package com.suntek.mway.rcs.client.aidl.plugin.entity.pubacct;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/**
- * <p>
- * Title: The media basic entity
- * </p>
- * <p>
- * Description: The media basic entity
- * </p>
- * <p>
- * Copyright: Copyright (c) 2014
- * </p>
- * <p>
- * Company: pci-suntek
- * </p>
- *
- * @author zrq
- * @version 1.0
- *
- */
-public class MediaBasic implements Parcelable
-{
+public class MediaBasic implements Parcelable {
     /** The thumb picture link. */
-    private String    thumbLink;
+    private String thumbLink;
 
     /** The original picture link. */
-    private String    originalLink;
+    private String originalLink;
 
     /** The title. */
-    private String    title;
+    private String title;
 
     /** The file size. */
-    private String    fileSize;
+    private String fileSize;
 
     /** The duration. */
-    private String    duration;
+    private String duration;
 
     /** The file type. */
-    private String    fileType;
+    private String fileType;
 
     /** The create time. */
-    private String    createTime;
+    private String createTime;
 
     /** The media uuid. */
-    private String    mediaUuid;
+    private String mediaUuid;
 
     /** The pa uuid. */
-    private String    paUuid;
+    private String paUuid;
 
     /**
      * Instantiates a new media basic.
      */
-    public MediaBasic()
-    {}
+    public MediaBasic() {
+    }
 
     /**
      * Instantiates a new media basic.
      *
-     * @param source
-     *            the source
+     * @param source the source
      */
-    public MediaBasic( Parcel source )
-    {
-        readFromParcel( source );
+    public MediaBasic(Parcel source) {
+        readFromParcel(source);
     }
 
     /**
@@ -95,8 +75,7 @@ public class MediaBasic implements Parcelable
      * @return the int
      */
     @Override
-    public int describeContents()
-    {
+    public int describeContents() {
         return 0;
     }
 
@@ -105,23 +84,20 @@ public class MediaBasic implements Parcelable
      * write variables variables sequence should be consistent or not the
      * correct results
      *
-     * @param dest
-     *            the dest parcel stream
-     * @param flags
-     *            the flags
+     * @param dest the dest parcel stream
+     * @param flags the flags
      */
     @Override
-    public void writeToParcel( Parcel dest, int flags )
-    {
-        dest.writeString( thumbLink );
-        dest.writeString( originalLink );
-        dest.writeString( title );
-        dest.writeString( fileSize );
-        dest.writeString( duration );
-        dest.writeString( fileType );
-        dest.writeString( createTime );
-        dest.writeString( mediaUuid );
-        dest.writeString( paUuid );
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(thumbLink);
+        dest.writeString(originalLink);
+        dest.writeString(title);
+        dest.writeString(fileSize);
+        dest.writeString(duration);
+        dest.writeString(fileType);
+        dest.writeString(createTime);
+        dest.writeString(mediaUuid);
+        dest.writeString(paUuid);
     }
 
     /**
@@ -129,11 +105,9 @@ public class MediaBasic implements Parcelable
      * and write variables variables sequence should be consistent or not the
      * correct results
      *
-     * @param source
-     *            The parcel stream
+     * @param source The parcel stream
      */
-    public void readFromParcel( Parcel source )
-    {
+    public void readFromParcel(Parcel source) {
         thumbLink = source.readString();
         originalLink = source.readString();
         title = source.readString();
@@ -146,38 +120,34 @@ public class MediaBasic implements Parcelable
     }
 
     /** The parcel creator. */
-    public static final Parcelable.Creator<MediaBasic>    CREATOR    = new Parcelable.Creator<MediaBasic>() {
-                                                                    @Override
-                                                                    public MediaBasic createFromParcel( Parcel source )
-                                                                    {
-                                                                        return new MediaBasic( source );
-                                                                    }
+    public static final Parcelable.Creator<MediaBasic> CREATOR =
+            new Parcelable.Creator<MediaBasic>() {
+        @Override
+        public MediaBasic createFromParcel(Parcel source) {
+            return new MediaBasic(source);
+        }
 
-                                                                    @Override
-                                                                    public MediaBasic[] newArray( int size )
-                                                                    {
-                                                                        return new MediaBasic[ size ];
-                                                                    }
-                                                                };
+        @Override
+        public MediaBasic[] newArray(int size) {
+            return new MediaBasic[size];
+        }
+    };
 
     /**
      * Gets the thumb picture link.
      *
      * @return the thumb picture link
      */
-    public String getThumbLink()
-    {
+    public String getThumbLink() {
         return thumbLink;
     }
 
     /**
      * Sets the thumb picture link.
      *
-     * @param thumbLink
-     *            the new thumb picture link
+     * @param thumbLink the new thumb picture link
      */
-    public void setThumbLink( String thumbLink )
-    {
+    public void setThumbLink(String thumbLink) {
         this.thumbLink = thumbLink;
     }
 
@@ -186,19 +156,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the original link
      */
-    public String getOriginalLink()
-    {
+    public String getOriginalLink() {
         return originalLink;
     }
 
     /**
      * Sets the original link.
      *
-     * @param originalLink
-     *            the new original link
+     * @param originalLink the new original link
      */
-    public void setOriginalLink( String originalLink )
-    {
+    public void setOriginalLink(String originalLink) {
         this.originalLink = originalLink;
     }
 
@@ -207,19 +174,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the title
      */
-    public String getTitle()
-    {
+    public String getTitle() {
         return title;
     }
 
     /**
      * Sets the title.
      *
-     * @param title
-     *            the new title
+     * @param title the new title
      */
-    public void setTitle( String title )
-    {
+    public void setTitle(String title) {
         this.title = title;
     }
 
@@ -228,19 +192,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the file size
      */
-    public String getFileSize()
-    {
+    public String getFileSize() {
         return fileSize;
     }
 
     /**
      * Sets the file size.
      *
-     * @param fileSize
-     *            the new file size
+     * @param fileSize the new file size
      */
-    public void setFileSize( String fileSize )
-    {
+    public void setFileSize(String fileSize) {
         this.fileSize = fileSize;
     }
 
@@ -249,19 +210,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the duration
      */
-    public String getDuration()
-    {
+    public String getDuration() {
         return duration;
     }
 
     /**
      * Sets the duration.
      *
-     * @param duration
-     *            the new duration
+     * @param duration the new duration
      */
-    public void setDuration( String duration )
-    {
+    public void setDuration(String duration) {
         this.duration = duration;
     }
 
@@ -270,19 +228,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the file type
      */
-    public String getFileType()
-    {
+    public String getFileType() {
         return fileType;
     }
 
     /**
      * Sets the file type.
      *
-     * @param fileType
-     *            the new file type
+     * @param fileType the new file type
      */
-    public void setFileType( String fileType )
-    {
+    public void setFileType(String fileType) {
         this.fileType = fileType;
     }
 
@@ -291,19 +246,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the creates the time
      */
-    public String getCreateTime()
-    {
+    public String getCreateTime() {
         return createTime;
     }
 
     /**
      * Sets the creates the time.
      *
-     * @param createTime
-     *            the new creates the time
+     * @param createTime the new creates the time
      */
-    public void setCreateTime( String createTime )
-    {
+    public void setCreateTime(String createTime) {
         this.createTime = createTime;
     }
 
@@ -312,19 +264,16 @@ public class MediaBasic implements Parcelable
      *
      * @return the media uuid
      */
-    public String getMediaUuid()
-    {
+    public String getMediaUuid() {
         return mediaUuid;
     }
 
     /**
      * Sets the media uuid.
      *
-     * @param mediaUuid
-     *            the new media uuid
+     * @param mediaUuid the new media uuid
      */
-    public void setMediaUuid( String mediaUuid )
-    {
+    public void setMediaUuid(String mediaUuid) {
         this.mediaUuid = mediaUuid;
     }
 
@@ -333,56 +282,53 @@ public class MediaBasic implements Parcelable
      *
      * @return the pa uuid
      */
-    public String getPaUuid()
-    {
+    public String getPaUuid() {
         return paUuid;
     }
 
     /**
      * Sets the pa uuid.
      *
-     * @param paUuid
-     *            the new pa uuid
+     * @param paUuid the new pa uuid
      */
-    public void setPaUuid( String paUuid )
-    {
+    public void setPaUuid(String paUuid) {
         this.paUuid = paUuid;
     }
 
     @Override
     public String toString() {
         StringBuffer sbuffer = new StringBuffer();
-        if(null != this.thumbLink){
+        if (null != this.thumbLink) {
             sbuffer.append(",thumbLink=").append(this.thumbLink);
         }
-        if(null != this.originalLink){
+        if (null != this.originalLink) {
             sbuffer.append(",originalLink=").append(this.originalLink);
         }
-        if(null != this.title){
+        if (null != this.title) {
             sbuffer.append(",title=").append(this.title);
         }
-        if(null != this.fileSize){
+        if (null != this.fileSize) {
             sbuffer.append(",fileSize=").append(this.fileSize);
         }
-        if(null != this.duration){
+        if (null != this.duration) {
             sbuffer.append(",duration=").append(this.duration);
         }
-        if(null != this.fileType){
+        if (null != this.fileType) {
             sbuffer.append(",fileType=").append(this.fileType);
         }
-        if(null != this.createTime){
+        if (null != this.createTime) {
             sbuffer.append(",createTime=").append(this.createTime);
         }
-        if(null != this.mediaUuid){
+        if (null != this.mediaUuid) {
             sbuffer.append(",mediaUuid=").append(this.mediaUuid);
         }
-        if(null != this.paUuid){
+        if (null != this.paUuid) {
             sbuffer.append(",paUuid=").append(this.paUuid);
         }
 
-        if(sbuffer.length() > 1){
+        if (sbuffer.length() > 1) {
             return sbuffer.substring(1).toString();
-        }else{
+        } else {
             return "";
         }
     }
