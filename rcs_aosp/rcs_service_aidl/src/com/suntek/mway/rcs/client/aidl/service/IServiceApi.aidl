@@ -97,7 +97,7 @@ interface IServiceApi {
     // specialServiceNumApi
     boolean addSsn(String number);
     boolean disableSsn();
-    boolean deleteSsnPrefix(String number);
+    String deleteSsnPrefix(String number);
     List<String> getSsnList();
     boolean enableSsn();
     boolean deleteSsn(String number);
