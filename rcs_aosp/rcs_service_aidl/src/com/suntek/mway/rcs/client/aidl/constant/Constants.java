@@ -144,6 +144,8 @@ public class Constants {
 
         public static final int CONST_MESSAGE_OTHER_FILE = 10;
 
+        public static final int CONST_DIRECTION_SEND_FAILED = 5;
+
         public static final int CONST_DIRECTION_SEND = 2;
 
         public static final int CONST_DIRECTION_RECEIVE = 1;
