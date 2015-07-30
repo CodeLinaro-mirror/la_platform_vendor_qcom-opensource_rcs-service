@@ -230,12 +230,12 @@ public class SupportApi {
         return slotId;
     }
 
-    public Object getDefaultDataSubId() {
+    private Object getDefaultDataSubId() {
         Object dataSubId = null;
         try {
             Class<?> subscriptionMgrClass = Class.forName("android.telephony.SubscriptionManager");
-            Method getDefaultDataSubIdMethod = subscriptionMgrClass.getMethod(
-                    "getDefaultDataSubId", null);
+            Method getDefaultDataSubIdMethod = subscriptionMgrClass
+                    .getMethod("getDefaultDataSubId");
             dataSubId = getDefaultDataSubIdMethod.invoke(subscriptionMgrClass);
             LogHelper.d("dataSubId:" + dataSubId);
         } catch (Exception e) {

@@ -90,17 +90,17 @@ public class RcsLog {
         }
     }
 
-    public static void e(Throwable tr) {
-        int logLevel = getLogLevel();
-        if (logLevel > 0 && logLevel <= LOG_LEVEL_ERROR) {
-            Log.e(sTag, "", tr);
-        }
-    }
-
     public static void e(String msg) {
         int logLevel = getLogLevel();
         if (logLevel > 0 && logLevel <= LOG_LEVEL_ERROR) {
             Log.e(sTag, msg);
+        }
+    }
+
+    public static void e(Throwable tr) {
+        int logLevel = getLogLevel();
+        if (logLevel > 0 && logLevel <= LOG_LEVEL_ERROR) {
+            Log.e(sTag, "", tr);
         }
     }
 

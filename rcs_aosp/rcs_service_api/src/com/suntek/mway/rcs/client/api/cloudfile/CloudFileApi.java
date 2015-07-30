@@ -105,6 +105,7 @@ public class CloudFileApi {
             LogHelper.i("fileId is empty");
         }
 
+        number = VerificationUtil.formatNumber(number);
         List<String> numberList = new ArrayList<String>();
         numberList.add(number);
         PluginApi.getPluginApi().shareFileAndSend(fileId, shareDesc, numberList, threadId,
@@ -131,6 +132,7 @@ public class CloudFileApi {
             LogHelper.i("fileId is empty");
         }
 
+        numberList = VerificationUtil.formatNumbers(numberList);
         PluginApi.getPluginApi().shareFileAndSend(fileId, shareDesc, numberList, threadId,
                 smsContentTemp, barCycle);
     }

@@ -142,6 +142,8 @@ public class Constants {
 
         public static final int CONST_MESSAGE_CLOUD_FILE = 9;
 
+        public static final int CONST_MESSAGE_OTHER_FILE = 10;
+
         public static final int CONST_DIRECTION_SEND = 2;
 
         public static final int CONST_DIRECTION_RECEIVE = 1;
@@ -184,6 +186,9 @@ public class Constants {
 
         public static final int CONST_STORE_TYPE_IM = 3;
 
+        public static final int CONST_SEND_POLICY_FORWARD_SMS = 1;
+
+        public static final int CONST_SEND_POLICY_NOT_FORWARD_SMS = 2;
     }
 
     public static class GroupChatConstants {
@@ -342,6 +347,7 @@ public class Constants {
 
         public static final String CONST_PLUGIN_MODULE_PLUGINCENTER = "pluginCenter";
 
+        public static final String CONST_PLUGIN_MODULE_MESSAGEBACKUP = "messagebackup";
         // plugin center
         public static final String CONST_PLUGIN_CENTER_PACKAGE_NAME = "com.cmri.rcs.plugincenter";
 

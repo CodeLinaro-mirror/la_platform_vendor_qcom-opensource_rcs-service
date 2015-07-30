@@ -89,19 +89,47 @@ public class RcsMessageProviderConstants {
     private static final String[] SEARCH_STRING = new String[1];
 
     // search on sms and thread table according  rcs_file_transfer_id and rcs_chat_type.
-    public static final String DEVICE_API_QUERY =
-            "select contact_number as CHATMESSAGE_CONTACT_NUMBER from (" +
-            "SELECT sms._id as message_id, sms.date as time_stamp, rcs_mime_type as mime_type," +
-            "rcs_msg_state as message_status, threads.rcs_number as contact_number," +
-            "sms.type as direction, sms.rcs_file_name as file_name, sms.rcs_file_size " +
-            "as file_size,rcs_file_transfered as file_transferred,sms.rcs_file_icon as file_icon," +
-            "(CASE WHEN rcs_file_transfer_id IS not NULL THEN " +
-            "rcs_file_transfer_id ELSE (CASE WHEN rcs_message_id is not null THEN body " +
-            "ELSE NULL END) END) as body,(CASE WHEN (sms.rcs_chat_type = 0 " +
-            "OR sms.rcs_chat_type = 1) THEN threads.rcs_number ELSE (CASE WHEN " +
-            "sms.rcs_chat_type = 2 THEN sms.address ELSE rcs_ext_contact END ) END) " +
-            "as contact_number from sms inner join threads on " +
-            "sms.thread_id = threads._id ) " + "as t";
+
+    public static final String[] DEVICE_API_DEFAULT_PROJECT = {
+        "CHATMESSAGE_MESSAGE_ID",
+        "CHATMESSAGE_CHAT_ID",
+        "CHATMESSAGE_CONTACT_NUMBER",
+        "CHATMESSAGE_BODY",
+        "CHATMESSAGE_TIMESTAMP",
+        "CHATMESSAGE_MIME_TYPE",
+        "CHATMESSAGE_MESSAGE_STATUS",
+        "CHATMESSAGE_DIRECTION",
+        "CHATMESSAGE_TYPE",
+        "CHATMESSAGE_FLAG"
+    };
+
+    public static final String DEVICE_API_TABLE = "SELECT " +
+            "sms._id as CHATMESSAGE_MESSAGE_ID," +
+            "sms.date as CHATMESSAGE_TIMESTAMP," +
+            "sms.rcs_mime_type as CHATMESSAGE_MIME_TYPE," +
+            "sms.rcs_chat_type as CHATMESSAGE_FLAG," +
+            "sms.rcs_file_name as file_name," +
+            "sms.rcs_file_size as file_size," +
+            "sms.rcs_file_transfered as file_transferred," +
+            "sms.rcs_file_icon as file_icon," +
+            "sms.thread_id as CHATMESSAGE_CHAT_ID," +
+            "(CASE WHEN sms.type = 1 then -5 ELSE -6 END) as CHATMESSAGE_DIRECTION," +
+            "(CASE WHEN  rcs_file_transfer_id IS not NULL THEN 4 " +
+            "WHEN sms.rcs_message_id is not null then 3 ELSE 1 END) as CHATMESSAGE_TYPE," +
+            "(CASE sms.type = 1  WHEN sms.read = 0 THEN 1 WHEN sms.read = 1 then 2 " +
+            "ELSE (CASE sms.rcs_message_id is null WHEN sms.status = 32 THEN 3 " +
+            " WHEN sms.status = 0 THEN 4 WHEN sms.status = 64 THEN 5 " +
+            "ELSE (CASE when sms.rcs_msg_state = 64 THEN 3 WHEN sms.rcs_msg_state = 32 THEN 4 " +
+            "WHEN sms.rcs_msg_state = 128 THEN 5 ELSE 6 END)END)END)" +
+            " as CHATMESSAGE_MESSAGE_STATUS," +
+            "(CASE WHEN rcs_file_transfer_id IS not NULL THEN rcs_file_transfer_id " +
+            "ELSE (CASE WHEN rcs_message_id is not null THEN body ELSE NULL END) END)" +
+            " as CHATMESSAGE_BODY,(CASE WHEN (sms.rcs_chat_type = 0 OR sms.rcs_chat_type = 1) " +
+            "THEN threads.rcs_number " +
+            "ELSE (CASE WHEN sms.rcs_chat_type = 2 THEN sms.address " +
+            "ELSE rcs_ext_contact END ) END) as CHATMESSAGE_CONTACT_NUMBER " +
+            "from sms inner join threads on sms.thread_id = threads._id";
+
 
     private static final String RCS_SMS_PROJECTION =
             "rcs_file_path,"

@@ -22,17 +22,17 @@
  */
 package com.suntek.rcs.ui.common.mms;
 
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
+import android.os.Handler;
+import android.os.Message;
 import android.os.RemoteException;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.widget.ImageView;
 
 import com.suntek.mway.rcs.client.aidl.constant.Parameter;
-import com.suntek.mway.rcs.client.aidl.service.callback.IGroupChatCallback;
 import com.suntek.mway.rcs.client.aidl.plugin.entity.profile.Avatar;
 import com.suntek.mway.rcs.client.api.exception.ServiceDisconnectedException;
 import com.suntek.mway.rcs.client.api.groupchat.GroupChatCallback;
@@ -40,31 +40,43 @@ import com.suntek.mway.rcs.client.api.groupchat.GroupChatApi;
 
 import java.lang.ref.SoftReference;
 import java.util.HashMap;
+import java.util.concurrent.LinkedBlockingQueue;
 
 public class GroupMemberPhotoCache {
     private final static int IMAGE_PIXEL = 120;
     private HashMap<String, SoftReference<Bitmap>> mImageCache;
-
-    private static GroupMemberPhotoCache sInstance;
+    private LinkedBlockingQueue<LoaderImageTask> mTaskQueue;
+    private boolean mIsRuning = false;
+    private static GroupMemberPhotoCache sInstance = new GroupMemberPhotoCache();
+    private static Drawable mDefaultContectImage = null;
 
     private GroupMemberPhotoCache() {
         mImageCache = new HashMap<String, SoftReference<Bitmap>>();
+        mTaskQueue = new LinkedBlockingQueue<LoaderImageTask>();
+        mIsRuning = true;
+        new Thread(runnable).start();
     }
 
-    public static void loadGroupMemberPhoto(final Context context, long rcsGroupId, String addr,
-            final ImageView mAvatar,final Drawable sDefaultContactImage) {
-        getInstance().loadGroupMemberPhoto(rcsGroupId,
-                addr, new GroupMemberPhotoCache.ImageCallback() {
-
-            @Override
-            public void loadImageCallback(Bitmap bitmap) {
-                if ( bitmap != null) {
-                    mAvatar.setImageBitmap(bitmap);
-                } else {
-                    mAvatar.setImageDrawable(sDefaultContactImage);
-                }
+    public void loadGroupMemberPhoto(long rcsGroupId, String addr,
+            final ImageView mAvatar,final Drawable defaultContactImage) {
+        if (mDefaultContectImage == null) {
+            mDefaultContectImage = defaultContactImage;
+        }
+        if(mAvatar == null){
+            return;
+        }
+        mAvatar.setTag(addr);
+        if (mImageCache.containsKey(addr)) {
+            SoftReference<Bitmap> rf = mImageCache.get(addr);
+            Bitmap bitmap = rf.get();
+            if (bitmap == null) {
+                mImageCache.remove(addr);
+            } else {
+                mAvatar.setImageBitmap(bitmap);
+                return;
             }
-        });
+        }
+        mTaskQueue.add(new LoaderImageTask(addr, mAvatar, rcsGroupId));
     }
 
     public static GroupMemberPhotoCache getInstance() {
@@ -74,23 +86,24 @@ public class GroupMemberPhotoCache {
         return sInstance;
     }
 
-    public synchronized void loadGroupMemberPhoto(final long groupId, final String number,
-            final ImageCallback callback) {
-        if (TextUtils.isEmpty(number)) {
-            callback.loadImageCallback(null);
-            return;
-        }
+    public class LoaderImageTask {
+        String number;
 
-        if (mImageCache.containsKey(number)) {
-            SoftReference<Bitmap> softReference = mImageCache.get(number);
-            Bitmap bitmap = softReference.get();
-            if (bitmap != null) {
-                callback.loadImageCallback(bitmap);
-                return;
-            } else {
-                mImageCache.remove(number);
-            }
+        ImageView imageView;
+
+        Bitmap bitmap;
+
+        long mGroupId;
+
+        public LoaderImageTask(String number, ImageView imageView, long groupId) {
+            this.number = number;
+            this.imageView = imageView;
+            this.mGroupId = groupId;
         }
+    }
+
+    private Bitmap getbitmap(String number, long groupId) {
+        Bitmap bitmap = null;
         try {
             GroupChatApi.getInstance().getMemberAvatar(groupId, number, IMAGE_PIXEL,
                     new GroupChatCallback() {
@@ -104,7 +117,6 @@ public class GroupMemberPhotoCache {
                                     byte[] imageByte = Base64.decode(str, Base64.DEFAULT);
                                     Bitmap bitmap = BitmapFactory.decodeByteArray(imageByte, 0,
                                             imageByte.length);
-                                    callback.loadImageCallback(bitmap);
                                 }
                             }
                         }
@@ -114,10 +126,44 @@ public class GroupMemberPhotoCache {
         } catch (RemoteException e) {
             e.printStackTrace();
         }
+        if (bitmap != null) {
+            mImageCache.put(number, new SoftReference<Bitmap>(bitmap));
+        }
+        return bitmap;
     }
 
-    public interface ImageCallback {
-        public void loadImageCallback(Bitmap bitmap);
-    }
+    private Runnable runnable = new Runnable() {
+        @Override
+        public void run() {
+            while (mIsRuning) {
+                try {
+                    LoaderImageTask task = mTaskQueue.take();
+                    String imageId = (String) task.imageView.getTag();
+                    if (!TextUtils.isEmpty(imageId) && imageId.equals(task.number)) {
+                        task.bitmap = getbitmap(task.number, task.mGroupId);
+                        if (mHandler != null) {
+                            Message msg = mHandler.obtainMessage();
+                            msg.obj = task;
+                            mHandler.sendMessage(msg);
+                        }
+                    }
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    };
 
+    private Handler mHandler = new Handler() {
+        @Override
+        public void handleMessage(Message msg) {
+            LoaderImageTask task = (LoaderImageTask) msg.obj;
+            String number = (String) task.imageView.getTag();
+            if (!TextUtils.isEmpty(number) && number.equals(task.number)) {
+                if (task.bitmap != null) {
+                    task.imageView.setImageBitmap(task.bitmap);
+                }
+            }
+        }
+    };
 }
