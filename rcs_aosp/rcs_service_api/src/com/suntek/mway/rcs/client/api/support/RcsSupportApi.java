@@ -225,6 +225,9 @@ public class RcsSupportApi {
      * @return Whether RCS is supported.
      */
     public boolean isOnline() {
+        if (mAccountApi == null) {
+            return false;
+        }
         try {
             return mAccountApi.isOnline();
         } catch (ServiceDisconnectedException e) {
