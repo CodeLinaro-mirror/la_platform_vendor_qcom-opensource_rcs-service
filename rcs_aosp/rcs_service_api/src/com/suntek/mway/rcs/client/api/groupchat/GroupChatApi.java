@@ -151,4 +151,12 @@ public class GroupChatApi {
             ServiceDisconnectedException {
         ServiceApi.getServiceApi().setGroupChatRemindPolicy(groupChatId, policy);
     }
+
+    public int getMyGroupChat() throws RemoteException, ServiceDisconnectedException{
+        return ServiceApi.getServiceApi().getMyGroupChat();
+    }
+
+    public int rejoin(long groupChatId) throws RemoteException, ServiceDisconnectedException {
+        return ServiceApi.getServiceApi().rejoin(groupChatId);
+    }
 }

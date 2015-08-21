@@ -244,7 +244,7 @@ public class VerificationUtil {
         File file = new File(filename);
         if (file.exists() && file.isFile()) {
             int duration = getAmrFileDuration(context, file);
-            if (duration >= (maxDuration + 1) * 1000 || recordTime > maxDuration * 1000) {
+            if (duration >= (maxDuration + 1) * 1000 || recordTime >= (maxDuration + 1) * 1000) {
                 LogHelper.i("throw FileDurationException, duration=" + duration);
                 throw new FileDurationException("File duration too long " + duration
                         + " s. Max duration is " + maxDuration + " s.");
@@ -257,7 +257,7 @@ public class VerificationUtil {
         File file = new File(filename);
         if (file.exists() && file.isFile()) {
             int duration = getVideoFileDuration(context, file);
-            if (duration >= (maxDuration + 1) * 1000 || recordTime > maxDuration * 1000) {
+            if (duration >= (maxDuration + 1) * 1000 || recordTime >= (maxDuration + 1) * 1000) {
                 LogHelper.i("throw FileDurationException, duration=" + duration);
                 throw new FileDurationException("File duration too long " + duration
                         + " s. Max duration is " + maxDuration + " s.");

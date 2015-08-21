@@ -40,6 +40,7 @@ interface IServiceApi {
 
     void openAccount();
     void rejectOpenAccount();
+    void getConfiguration();
     void getConfigurationWithOtp(String otpCode);
     String getAccount();
     boolean isOnline();
@@ -78,15 +79,15 @@ interface IServiceApi {
     void stopComposing(long threadId, String number, String contentType, long lastActive);
     void resend(long id);
     long sendText(in List<String> numberList, long threadId, String text, int barCycle);
-    long sendImage(in List<String> numberList, long threadId, String filepath, int quality, boolean isRecord, int barCycle);
+    long sendImage(in List<String> numberList, long threadId, String filepath, int quality, boolean isRecord, int barCycle, String thumbnailPath);
     long sendAudio(in List<String> numberList, long threadId, String filepath, int duration, boolean isRecord, int barCycle);
-    long sendVideo(in List<String> numberList, long threadId, String filepath, int duration, boolean isRecord, int barCycle);
+    long sendVideo(in List<String> numberList, long threadId, String filepath, int duration, boolean isRecord, int barCycle, String thumbnailPath);
     long sendLocation(in List<String> numberList, long threadId, double lat, double lng, String label, int barCycle);
     long sendVcard(in List<String> numberList, long threadId, String filepath, int barCycle);
     long sendTextToGroupChat(long groupId, long threadId, String text);
-    long sendImageToGroupChat(long groupId, long threadId, String filepath, int quality, boolean isRecord);
+    long sendImageToGroupChat(long groupId, long threadId, String filepath, int quality, boolean isRecord, String thumbnailPath);
     long sendAudioToGroupChat(long groupId, long threadId, String filepath, int duration, boolean isRecord);
-    long sendVideoToGroupChat(long groupId, long threadId, String filepath, int duration, boolean isRecord);
+    long sendVideoToGroupChat(long groupId, long threadId, String filepath, int duration, boolean isRecord, String thumbnailPath);
     long sendLocationToGroupChat(long groupId, long threadId, double lat, double lng, String label);
     long sendVcardToGroupChat(long groupId, long threadId, String filepath);
     void setRemindPolicy(int policy);
@@ -137,6 +138,8 @@ interface IServiceApi {
     void setGroupChatRemindPolicy(long groupChatId, int policy);
     int deleteGroupChat(in long[] threadIds);
     int deleteAllGroupChat();
+    int getMyGroupChat();
+    int rejoin(long groupChatId);
 
     // send message of plugin
     // emoticon
@@ -147,9 +150,9 @@ interface IServiceApi {
     long sendCloudToGroupChat(long groupId, long threadId, String fileName, long fileSize, String shareUrl);
     // public account
     long sendTextToPublicAccount(String publicAccountId, long threadId, String text);
-    long sendImageToPublicAccount(String publicAccountId, long threadId, String filepath, int quality, boolean isRecord);
+    long sendImageToPublicAccount(String publicAccountId, long threadId, String filepath, int quality, boolean isRecord, String thumbnailPath);
     long sendAudioToPublicAccount(String publicAccountId, long threadId, String filepath, int duration, boolean isRecord);
-    long sendVideoToPublicAccount(String publicAccountId, long threadId, String filepath, int duration, boolean isRecord);
+    long sendVideoToPublicAccount(String publicAccountId, long threadId, String filepath, int duration, boolean isRecord, String thumbnailPath);
     long sendLocationToPublicAccount(String publicAccountId, long threadId, double lat, double lng, String label);
     long sendVcardToPublicAccount(String publicAccountId, long threadId, String filepath);
     long sendCommandToPublicAccount(String publicAccountId, long threadId, String text);

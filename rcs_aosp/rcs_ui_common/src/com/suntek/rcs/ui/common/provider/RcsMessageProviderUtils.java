@@ -183,6 +183,7 @@ public class RcsMessageProviderUtils {
                 " = 1;");
         createRcsOneToManyMesageStatusTable(db);
         createRcsThreadUpdateTriggers(db);
+        createDeviceApiSqlView(db);
     }
     /**
      * create a table to save rcs 1-N message status.
@@ -201,6 +202,13 @@ public class RcsMessageProviderUtils {
         db.execSQL("CREATE TRIGGER sms_update_thread_rcs_message_info_on_insert" +
                 " AFTER INSERT ON sms "
                 + RcsMessageProviderConstants.SMS_UPDATE_THREAD_RCS_MESSAGE_INFO_ON_NEW);
+        createSmsDeleteDuplicateRecordBeforeInsertTriggers(db);
+    }
+
+    public static void createSmsDeleteDuplicateRecordBeforeInsertTriggers(SQLiteDatabase db) {
+        db.execSQL("CREATE TRIGGER sms_delete_duplicate_record_before_insert" +
+                " BEFORE INSERT ON sms "
+                + RcsMessageProviderConstants.SMS_DELETE_DUPLICATE_RECORD_BEFORE_INSERT);
     }
 
     public static void createRcsThreadsTable(SQLiteDatabase db) {
@@ -221,7 +229,8 @@ public class RcsMessageProviderUtils {
                 RcsColumns.ThreadColumns.RCS_NUMBER + " TEXT," +
                 RcsColumns.ThreadColumns.RCS_MSG_ID + " INTEGER  DEFAULT -1," +
                 RcsColumns.ThreadColumns.RCS_MSG_TYPE + " INTEGER  DEFAULT -1," +
-                RcsColumns.ThreadColumns.RCS_CHAT_TYPE + " INTEGER  DEFAULT -1"+
+                RcsColumns.ThreadColumns.RCS_CHAT_TYPE + " INTEGER  DEFAULT -1," +
+                RcsColumns.ThreadColumns.RCS_UNREAD_COUNT + " INTEGER  DEFAULT -1" +
                 ");");
     }
 
@@ -319,5 +328,24 @@ public class RcsMessageProviderUtils {
                 " END;");
         db.execSQL("CREATE TRIGGER sms_words_delete AFTER DELETE ON sms BEGIN DELETE FROM " +
                 "  words WHERE source_id = OLD._id AND table_to_use = 1; END;");
+    }
+
+    public static void createDeviceApiSqlView(SQLiteDatabase db) {
+        db.execSQL("create view " + RcsMessageProviderConstants.DeviceApiViews.DEVICE_API_MESSAGES
+                + " as " + RcsMessageProviderConstants.MESSAGES_VIEW_CLOUMN);
+        db.execSQL("create view " + RcsMessageProviderConstants.DeviceApiViews.MESSAGE_CONVERSATION
+                + " as " + RcsMessageProviderConstants.MESSAGE_CONVERSATION_VIEW_CLOUMNS);
+        db.execSQL("create view "
+                + RcsMessageProviderConstants.DeviceApiViews.PUBLIC_ACCOUNT_MESSAGES
+                + " as " + RcsMessageProviderConstants.PUBLIC_ACCOUNT_MESSAGES_VIEW_CLOUMN);
+        db.execSQL("create view "
+                + RcsMessageProviderConstants.DeviceApiViews.FILE_TRANSFER_MESSAGE
+                + " as " + RcsMessageProviderConstants.FILE_TRANSFER_MESSAGE_VIEW_CLOUMN);
+    }
+
+    public static void createDeviceApiBlockedCallogView(SQLiteDatabase db) {
+        db.execSQL("create view "
+                + RcsMessageProviderConstants.DeviceApiViews.BLOCKED_CALLLOGS
+                + " as " + RcsMessageProviderConstants.BLOCKED_CALLOG_CLOUMNS);
     }
 }

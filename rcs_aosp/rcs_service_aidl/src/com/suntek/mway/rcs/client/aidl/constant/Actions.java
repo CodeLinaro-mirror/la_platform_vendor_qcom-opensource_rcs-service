@@ -31,6 +31,9 @@ public class Actions {
         // status changed broadcast
         public final static String ACTION_REGISTER_STATUS_CHANGED = Main.PACKAGE_NAME
                 + ".ACTION_REGISTER_STATUS_CHANGED";
+        // unRegister finished broadcast
+        public final static String ACTION_UNREGISTER_FINISHED = Main.PACKAGE_NAME
+                + ".ACTION_UNREGISTER_FINISHED";
 
     }
 
@@ -135,6 +138,9 @@ public class Actions {
 
         public static final String ACTION_MESSAGE_FIREWALL_BLOCK_RECORD = Main.PACKAGE_NAME
                 + ".ACTION_MESSAGE_FIREWALL_BLOCK_RECORD";
+
+        public static final String ACTION_MESSAGE_SMS_POLICY_NOT_SET = Main.PACKAGE_NAME
+                + ".ACTION_MESSAGE_SMS_POLICY_NOT_SET";
     }
 
     public static class PluginAction {

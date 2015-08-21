@@ -156,22 +156,6 @@ public class SupportApi {
 
     public void initApi(Context context) {
         mIsRcsServiceInstalled = isServiceInstalled(context);
-
-        if (mIsRcsServiceInstalled) {
-            init();
-        }
-    }
-
-    private void init() {
-        new Thread() {
-            @Override
-            public void run() {
-                long t0, t1;
-                t0 = System.currentTimeMillis();
-                t1 = System.currentTimeMillis();
-                Log.d(TAG, "initRcsAccountApi cost " + (t1 - t0) + " ms");
-            }
-        }.start();
     }
 
     /**

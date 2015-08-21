@@ -44,6 +44,8 @@ public class GroupChat implements Parcelable {
 
     public static final int STATUS_REJECT = 14;
 
+    public static final int STATUS_GROUP_FULL = 15;
+
     /**
      * for dual sim card
      */

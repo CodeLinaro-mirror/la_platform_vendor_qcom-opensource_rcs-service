@@ -189,6 +189,8 @@ public class Constants {
         public static final int CONST_SEND_POLICY_FORWARD_SMS = 1;
 
         public static final int CONST_SEND_POLICY_NOT_FORWARD_SMS = 2;
+
+        public static final int CONST_SEND_POLICY_DEFAULT_NOT_SET = -1;
     }
 
     public static class GroupChatConstants {
@@ -233,6 +235,10 @@ public class Constants {
 
         public static final String CONST_NOTIFY_SET_POLICY = "setpolicy";
 
+        public static final String CONST_NOTIFY_FAILED = "failed";
+
+        public static final String CONST_NOTIFY_GROUP_FULL = "groupfull";
+
         /**
          * Group chat manager broadcast parameter type definition
          */
@@ -259,6 +265,8 @@ public class Constants {
         public static final int CONST_SET_MAX_COUNT = 11;
 
         public static final int CONST_REACHED_MAX_COUNT = 12;
+
+        public static final int CONST_GROUP_FULL = 13;
 
         /**
          * Group chat operation definition
@@ -657,6 +665,12 @@ public class Constants {
 
         public static Uri CONST_THREAD_ID_URI = Uri
                 .parse("content://com.suntek.mway.rcs.app.service.threads/id");
+
+        public static Uri CONST_THREAD_UPDATE_TOP_URI = Uri
+                .parse("content://com.suntek.mway.rcs.app.service.threads/update-top");
+
+        public static Uri CONST_THREAD_DELETE_URI = Uri
+                .parse("content://com.suntek.mway.rcs.app.service.threads/delete");
 
         public static interface Thread extends BaseColumns {
             public static final String NUMBER = "rcs_number";

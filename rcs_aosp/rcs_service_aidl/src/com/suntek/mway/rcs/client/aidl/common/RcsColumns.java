@@ -101,6 +101,8 @@ public class RcsColumns {
         public final static String RCS_CHAT_TYPE = "msg_chat_type";
 
         public final static String RCS_MSG_TYPE = "last_msg_type";
+
+        public final static String RCS_UNREAD_COUNT = "rcs_unread_count";
     }
 
     /**
